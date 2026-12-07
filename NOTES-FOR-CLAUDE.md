@@ -114,3 +114,6 @@ Both agents should preserve this step in future export/build work.
 
 ### 2026-12-07 — Codex — construction notice and appointment fallback
 `tools/prepare-site.py` now reapplies the construction banner above the header across the 89 exported routes. The contact and visit forms were Pencil mockups without inputs or a submission handler; the launch layer replaces them with clear email links to the existing HeatCrafter inbox. No message is sent by the site itself. Keep this post-export layer in place until the real form is verified and the notice can come down.
+
+### 2026-12-07 — Codex — Cloudflare soft launch verified
+The under-construction build is live on apex and www. Legacy sitemap indexes and children return HTTP 301 to the new sitemap; 84 URLs are in the inventory. Public checks are in `tools/launch/2026-12-07-release.json`. GitHub Pages is still preview; main is not an automatic production deploy. The original WordPress origin is retained for rollback behind unchanged DNS. Keep noindex and the catalog holds until reviewed.

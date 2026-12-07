@@ -51,7 +51,7 @@ Charlie manages **product information only**: adding products; descriptions and 
 
 - Push to `main` → GitHub Pages redeploys automatically in ~1 minute.
 - Live URL: **https://fullyeqpd.github.io/heatcrafter/** (lowercase path; the repo-cased path 404s).
-- `heatcrafter.com` is NOT pointed here yet.
+- Since 2026-12-07, `heatcrafter.com` and `www.heatcrafter.com` serve the separate Cloudflare construction release. GitHub Pages remains the review preview. Read [the Cloudflare release and rollback instructions](tools/launch/README.md) before production changes.
 
 **Safeguards (unchanged, apply to everyone):** no force-pushing; no production-domain changes without Art's approval; no removal of the `noindex` meta tags before launch; no major unapproved changes to the website.
 

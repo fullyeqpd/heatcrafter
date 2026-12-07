@@ -1,0 +1,37 @@
+{
+  "production_version": "1fb3791b-9f56-4a12-a9cc-b7e059bc1d71",
+  "staging_version": "cd420e30-4f35-4e80-88a8-510d0ff9079c",
+  "worker": "heatcrafter-web",
+  "routes": [
+    "heatcrafter.com/*",
+    "www.heatcrafter.com/*"
+  ],
+  "volume": {
+    "staging": {
+      "host": "https://heatcrafter-web.artiom-k.workers.dev",
+      "redirect_rules": 130,
+      "sitemap_aliases": 12,
+      "live_pages": 84,
+      "xml_exact": true,
+      "notfound_404": true
+    },
+    "apex": {
+      "host": "https://heatcrafter.com",
+      "redirect_rules": 130,
+      "sitemap_aliases": 12,
+      "live_pages": 84,
+      "xml_exact": true,
+      "notfound_404": true
+    },
+    "www": {
+      "host": "https://www.heatcrafter.com",
+      "redirect_rules": 130,
+      "sitemap_aliases": 12,
+      "live_pages": 84,
+      "xml_exact": true,
+      "notfound_404": true
+    }
+  },
+  "rollback": "Remove just the two new Worker routes to fall back to the retained WordPress origin. Restore routes to undo the rollback. DNS and mail were not changed.",
+  "indexing": "noindex, nofollow retained during construction; sitemap not submitted"
+}

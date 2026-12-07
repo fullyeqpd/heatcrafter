@@ -1,0 +1,19 @@
+{
+  "name": "heatcrafter-web",
+  "compatibility_date": "2026-12-07",
+  "workers_dev": true,
+  "assets": {
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "heatcrafter.com/*",
+      "zone_name": "heatcrafter.com"
+    },
+    {
+      "pattern": "www.heatcrafter.com/*",
+      "zone_name": "heatcrafter.com"
+    }
+  ]
+}
