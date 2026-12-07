@@ -1,0 +1,5 @@
+# HeatCrafter construction release
+
+Build from the tracked site with `python3 tools/launch/build.py /path/to/site.zip`. Direct-upload to the HeatCrafter Cloudflare Pages project. The package excludes repo documentation and tools, carries a real 404, and keeps noindex during the construction release. It maps equivalent legacy links with 301s, uses temporary category or contact routes for models with unresolved copy/pricing, and sends retired checkout/account paths to support without pretending to accept orders. No Woo data was migrated or removed from storage.
+
+Before binding domains, verify staging, archive the current web DNS settings privately, and leave mail DNS, the WordPress origin and all historical order data untouched. Verify apex, www, redirects, held product routes, 404 and email links. To roll back, unbind the Pages domains and restore the original web records to the retained origin; never change mail records. Don't widen product availability or allow indexing until catalog and completion review.
