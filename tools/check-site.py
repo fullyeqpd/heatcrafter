@@ -8,6 +8,7 @@ pages=list(ROOT.rglob('index.html'))
 for path in pages:
     text=path.read_text()
     if 'data-pencil-name="Page/' not in text:continue
+    assert text.count('class="hc-launch-notice"')==1,path
     assert text.count('width=device-width')==1,path
     assert text.count('id="hc-mobile-nav"')==1,path
     assert text.count('class="hc-sister-footer"')==1,path
@@ -21,4 +22,8 @@ for path in pages:
         target=(path.parent/url.split('#')[0].split('?')[0]).resolve()
         assert target.exists(),f'{path.relative_to(ROOT)}: missing {url}'
 assert 'class="hc-sister-page"' in (ROOT/'about-chimney-monkey/index.html').read_text()
+for target in ('contact', 'schedule-a-visit'):
+    content=(ROOT/target/'index.html').read_text()
+    assert 'class="hc-launch-contact"' in content and 'mailto:info@heatcrafter.com' in content,target
+    assert 'data-pencil-name="FormSubmit"' not in content,target
 print(f'Checked {len(pages)} pages: responsive entry points, sister links, local targets/assets, and noindex preserved.')
