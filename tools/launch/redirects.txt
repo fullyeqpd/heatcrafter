@@ -57,3 +57,15 @@
 /fireplace-insert/gas-fireplace-insert/enviro-ri30/ /fireplace-insert/gas-fireplace-insert/ 302
 /product/kozy-heat-chaska-29-gas-fireplace-insert/ /brands/kozy-heat/ 302
 /fireplace-insert/gas-fireplace-insert/kozy-heat-chaska-29/ /brands/kozy-heat/ 302
+/sitemap_index.xml /sitemap.xml 301
+/wp-sitemap.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/product-sitemap.xml /sitemap.xml 301
+/mailpoet_page-sitemap.xml /sitemap.xml 301
+/category-sitemap.xml /sitemap.xml 301
+/post_tag-sitemap.xml /sitemap.xml 301
+/product_brand-sitemap.xml /sitemap.xml 301
+/product_cat-sitemap.xml /sitemap.xml 301
+/product_tag-sitemap.xml /sitemap.xml 301
+/author-sitemap.xml /sitemap.xml 301
