@@ -111,3 +111,6 @@ python3 tools/apply-preview-fit.py
 Run this from the repository before publishing. The helper validates all
 target pages before writing, and running it again makes no further edits.
 Both agents should preserve this step in future export/build work.
+
+### 2026-12-07 — Codex — construction notice and appointment fallback
+`tools/prepare-site.py` now reapplies the construction banner above the header across the 89 exported routes. The contact and visit forms were Pencil mockups without inputs or a submission handler; the launch layer replaces them with clear email links to the existing HeatCrafter inbox. No message is sent by the site itself. Keep this post-export layer in place until the real form is verified and the notice can come down.
