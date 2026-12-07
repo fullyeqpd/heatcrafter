@@ -117,3 +117,6 @@ Both agents should preserve this step in future export/build work.
 
 ### 2026-12-07 — Codex — Cloudflare soft launch verified
 The under-construction build is live on apex and www. Legacy sitemap indexes and children return HTTP 301 to the new sitemap; 84 URLs are in the inventory. Public checks are in `tools/launch/2026-12-07-release.json`. GitHub Pages is still preview; main is not an automatic production deploy. The original WordPress origin is retained for rollback behind unchanged DNS. Keep noindex and the catalog holds until reviewed.
+
+### 2026-12-07 — Codex — clearer red notice and display room expectations
+Art requested a more visible notice after the Cloudflare launch. The shared notice now names the small Buffalo Grove display room, working and unlit displays, ordering and installation beyond the floor models, and the need to contact HeatCrafter before visiting. The responsive pipeline preserves the launch classes on repeat exports. Keep sitemap, redirects and indexing policy unchanged. This is maintained in the post-export layer.

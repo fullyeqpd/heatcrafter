@@ -233,11 +233,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="link"]:focus-v
 
 /* Temporary construction update and working contact fallback. */
 .hc-launch-notice {
-  box-sizing:border-box;width:100%;padding:10px 20px;text-align:center;
-  background:#36251e;color:#fff4e4;font:500 14px/1.55 Inter,system-ui,sans-serif;
+  box-sizing:border-box;width:100%;padding:16px 24px;text-align:center;
+  background:#a12623;color:#fff;font:500 15px/1.5 Inter,system-ui,sans-serif;
+  border-bottom:3px solid #761c1a;
 }
-.hc-launch-notice a {color:inherit;text-decoration:underline;text-underline-offset:3px}
-.hc-launch-notice a:focus-visible {outline-color:#fff4e4}
+.hc-launch-inner {max-width:1020px;margin:auto;}
+.hc-launch-status {display:block;font-size:20px;line-height:1.25;font-weight:800;}
+.hc-launch-notice p {margin:6px auto 0;max-width:810px;}
+.hc-launch-notice .hc-launch-visit {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  box-sizing:border-box;padding:5px 12px;margin-top:3px;border-radius:4px;
+  color:#fff;font-weight:750;text-decoration:underline;text-underline-offset:3px;
+}
+.hc-launch-notice .hc-launch-visit:hover {background:#761c1a;}
+.hc-launch-notice .hc-launch-visit:focus-visible {outline:2px solid #fff;outline-offset:1px;}
+@media (max-width:479px){
+  .hc-launch-notice {padding:13px 16px 9px;font-size:14px;}
+  .hc-launch-status {font-size:19px;}
+}
 .hc-launch-contact {
   box-sizing:border-box;min-width:0;width:100%;padding:28px;background:white;
   border:1px solid #e5dfd4;border-radius:8px;color:#211b17;font:400 16px/1.6 Inter,system-ui,sans-serif;

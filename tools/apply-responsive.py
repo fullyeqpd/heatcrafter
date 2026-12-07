@@ -47,7 +47,7 @@ def apply(path):
     content=re.sub(r'<a class="hc-sister-footer".*?</a>','',content,flags=re.S)
     content=re.sub(r'<link data-hc-responsive[^>]*>\n?','',content)
     content=re.sub(r'<script data-hc-responsive[^>]*></script>\n?','',content)
-    content=re.sub(r' class="hc-(?:[^"]*)"', lambda m: m.group(0) if m.group(0) == ' class="hc-sister-page"' else '', content)
+    content=re.sub(r' class="hc-(?:[^"]*)"', lambda m: m.group(0) if m.group(0) == ' class="hc-sister-page"' or m.group(0).startswith(' class="hc-launch-') else '', content)
     prefix='../'*len(path.relative_to(ROOT).parts[:-1])
     content=content.replace('w>=1200?w/1440:1','w>=1400?w/1440:1')
     content=content.replace('content="width=1440"','content="width=device-width, initial-scale=1"')
