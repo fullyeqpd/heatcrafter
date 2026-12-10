@@ -5,7 +5,7 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Art requested a round “Currently burning” badge on one product for review: Enviro EX35 only.
+- Round “Currently burning” badge is prepared for Enviro EX35 in [PR #10](https://github.com/fullyeqpd/heatcrafter/pull/10); not published. Automatic approval review requires Art’s explicit merge approval.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
 - Read `AGENTS.md`, `NOTES-FOR-CODEX.md`, and `NOTES-FOR-CLAUDE.md` before changes. Prior implementation logs remain intact in `REVIEW-FINDINGS.md` and both relay files.
@@ -16,4 +16,4 @@
 ### 2026-12-10 — Codex — Round burning badge on EX35 preview
 - Changed: circular flame artwork and one image-overlay badge on [Enviro EX35](https://fullyeqpd.github.io/heatcrafter/fireplace-insert/gas-fireplace-insert/enviro-ex35/), with obsolete hero status rows removed and the desktop price wrapping corrected. Export helper preserves it; search index reflects only EX35's text changes.
 - Check: 90-page source/link/noindex validation; phone, tablet, desktop image loading and placement; helper idempotency. Ember: preserve this one-page treatment during re-export; Pencil source has not been changed.
-- Next: Art reviews the badge size and placement before extending to the remaining burning products. Cloudflare production is not part of this preview release.
+- Next: Art reviews the screenshots and approves merging PR #10 to publish the GitHub Pages sample; automatic approval review blocked the merge pending that approval. Cloudflare production is not part of this preview release.
