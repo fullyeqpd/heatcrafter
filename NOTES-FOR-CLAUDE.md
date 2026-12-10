@@ -1,5 +1,14 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Shared-link logo metadata live
+Art approved both outstanding PR merges and requested a logo on shared links. Worker `5a67608d-3318-4a2f-b5b7-5e2329449458` now includes static OG/Twitter tags on all pages using `images/heatcrafter-share-logo.jpg` (1200×630, original logo/wordmark). The source card is `templates/share-card.html`; the helper runs last in prepare-site. Crawler requests/image hashes and both hosts’ full release checks passed. PR #11 is merged; this receipt is included in the approved #12 consolidation. Existing logo animation, form, mobile fix and noindex remain. Messaging-app caches are outside this release’s control.
+
+### 2026-12-10 — Codex — Animated badge published with mobile header repair
+Art approved publishing the logo-style badge and requested mobile verification. Worker `37087bbb-6d47-4c5c-a539-21bf6f5c0510` is live on apex/www. A 320px check found Logo wrapping under its mark and clipping in the fixed-height header; shared CSS now keeps it on one line and uses smaller branding/gutters below 360px. Live 320/390px checks and full release verification passed. Preserve CSS hash updates during export. PRs #11 and #12 still await explicit merge approval (automatic review blocked #11); published source is on `codex/logo-burning-badge-concept`. Do not redeploy old main over this release.
+
+### 2026-12-10 — Codex — Logo-style badge concept (not live)
+Art requested a badge closer to the logo and its animation. The EX35 review now uses `hc-mark-ink.png` inside the circle and clones the existing header illumination into a unique SVG ID namespace. It animates once for 3.6 seconds on entry and on mouse hover; reduced motion stays still, and the text never animates. Desktop/mobile rendering and pipeline checks pass. Keep this design preview-only until Art accepts it. Release receipt PR #11 is still open because automatic approval review requires explicit merge approval.
+
 ### 2026-12-10 — Codex — Approved form release is live
 Art explicitly authorized live publication; PR #10 is merged and Worker `5c05e14a-643e-4eac-98a4-8c96abb124a0` serves the form and EX35 badge on apex/www. Full release checks pass (85 pages, 130 redirects, sitemap/404). See the release receipt and HANDOVER.md. Actual inbox receipt remains untested. Art then requested a logo-style animated badge exploration; that next design will remain a review preview until accepted.
 

@@ -1,0 +1,20 @@
+{
+  "worker": "heatcrafter-web",
+  "production_version": "5a67608d-3318-4a2f-b5b7-5e2329449458",
+  "previous_version": "37087bbb-6d47-4c5c-a539-21bf6f5c0510",
+  "image": "https://heatcrafter.com/images/heatcrafter-share-logo.jpg",
+  "image_dimensions": [
+    1200,
+    630
+  ],
+  "source_pages_checked": 90,
+  "live_pages_per_host": 85,
+  "redirect_rules_per_host": 130,
+  "sitemap_aliases_per_host": 12,
+  "xml_exact": true,
+  "notfound_404": true,
+  "crawler_metadata_verified": true,
+  "public_image_hash_verified": true,
+  "actual_social_message_sent": false,
+  "noindex_retained": true
+}

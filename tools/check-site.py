@@ -14,6 +14,11 @@ for path in pages:
     assert text.count('class="hc-sister-footer"')==1,path
     assert 'document.body.style.zoom=w>=1400?w/1440:1;' in text,path
     assert 'noindex, nofollow' in text,path
+    assert text.count('property="og:image"')==1,path
+    assert text.count('name="twitter:card" content="summary_large_image"')==1,path
+    assert 'https://heatcrafter.com/images/heatcrafter-share-logo.jpg' in text,path
+    assert 'property="og:image:width" content="1200"' in text,path
+    assert 'property="og:image:height" content="630"' in text,path
     for n in ExportMarkup(text).nodes:
         if n['tag'] not in ('a','link','script','img'):continue
         attr='src' if n['tag'] in ('script','img') else 'href'
