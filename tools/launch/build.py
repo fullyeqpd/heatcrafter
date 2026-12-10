@@ -19,7 +19,7 @@ held={src.strip('/')+'/index.html' for src in rules if (root/src.strip('/')/'ind
 files=subprocess.check_output(['git','-C',str(root),'ls-files','-z']).decode().split('\0')
 files=[p for p in files if (p=='index.html' or p.endswith('/index.html') and not p.startswith(('tools/','templates/')) or p.startswith(('assets/','images/'))) and p not in held]
 assert len(files)+5 < 1000
-asset_ext=('.png','.jpg','.jpeg','.svg','.webp','.gif','.avif','.js','.css','.woff','.woff2','.ico')
+asset_ext=('.png','.jpg','.jpeg','.svg','.webp','.gif','.avif','.js','.css','.woff','.woff2','.ico','.json')
 hold_models=re.compile(r'\b(?:Blackburn\s*36|Enviro\s+(?:E33|G39|Ri30)|Chaska\s*29)\b',re.I)
 def remove_held_cards(html):
     nodes=ExportMarkup(html).nodes
