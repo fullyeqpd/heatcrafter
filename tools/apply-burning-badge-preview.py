@@ -13,11 +13,11 @@ STYLE = '''<style id="hc-burning-badge-preview">
 [data-pencil-name="MainImage"] { position: relative; }
 .burning-preview-badge { position:absolute; top:16px; right:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; box-sizing:border-box; width:112px; height:112px; padding:12px; border:1px solid #D8B396; border-radius:50%; background:#FBF8F2; color:#1C1917; text-align:center; }
 .burning-preview-badge svg { display:block; flex:none; width:31px; height:39px; }
-.burning-preview-label { font:600 14px/1.2 Inter,system-ui,sans-serif; letter-spacing:0; }
-@media (max-width:599px) { .burning-preview-badge { top:12px; right:12px; width:100px; height:100px; padding:10px; gap:3px; } .burning-preview-badge svg { width:27px; height:34px; } .burning-preview-label { font-size:13px; } }
+.burning-preview-label { display:block; color:#1C1917; font:600 16px/1.2 Inter,system-ui,sans-serif; letter-spacing:0; }
+@media (max-width:599px) { .burning-preview-badge { top:12px; right:12px; width:100px; height:100px; padding:10px; gap:3px; } .burning-preview-badge svg { width:27px; height:34px; } .burning-preview-label { font-size:15px; } }
 </style>'''
 # Flame paths are the site's existing catalog-seal artwork; lettering is real text.
-BADGE = '''<span class="burning-preview-badge" role="img" aria-label="Currently burning in our Buffalo Grove showroom"><svg viewBox="100 143 47 72" aria-hidden="true" focusable="false"><path fill="#BC4A26" d="M122 213 C108 213 102 203 104 189 C101 178 110 165 116 158 C113 153 115 148 117 145 C124 151 127 158 126 165 C131 162 132 158 131 154 C134 167 144 178 144 191 C146 204 136 213 122 213 Z"/><path fill="#E0A458" d="M121 208 C112 204 113 196 117 190 C121 184 122 180 121 176 C131 184 128 190 132 195 C136 202 129 209 121 208 Z"/></svg><span class="burning-preview-label" aria-hidden="true">Currently<br>burning</span></span>'''
+BADGE = '''<span class="burning-preview-badge" role="img" aria-label="Burning now in our Buffalo Grove showroom"><svg viewBox="100 143 47 72" aria-hidden="true" focusable="false"><path fill="#BC4A26" d="M122 213 C108 213 102 203 104 189 C101 178 110 165 116 158 C113 153 115 148 117 145 C124 151 127 158 126 165 C131 162 132 158 131 154 C134 167 144 178 144 191 C146 204 136 213 122 213 Z"/><path fill="#E0A458" d="M121 208 C112 204 113 196 117 190 C121 184 122 180 121 176 C131 184 128 190 132 195 C136 202 129 209 121 208 Z"/></svg><span class="burning-preview-label" aria-hidden="true">Burning<br>now</span></span>'''
 
 html = original = PAGE.read_text()
 doc = ExportMarkup(html)

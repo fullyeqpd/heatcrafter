@@ -1,5 +1,8 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Badge wording correction
+Art reported seeing the flame without “burning now.” The EX35 local sample had “Currently burning”; it now uses the exact “Burning now” wording in larger, explicit dark Inter text (16px desktop / 15px mobile). Updated the preservation helper and checked the actual rendered sample. No changes to Ember’s other catalog seals. PR #10 remains unmerged.
+
 ### 2026-12-10 — Codex — Review revision: live Inter badge and showroom form
 - Review of the earlier round badge entry: Art rejected the raster treatment. The EX35 hero now uses real Inter 600 text, a 112px cream circle (100px mobile), and the existing catalog SVG flame paths. The unused PNG is removed. Ember’s native seals elsewhere and Millivolt hold correction from main 7d7ad7d are preserved; `apply_seals` avoids doubling the custom hero and both status helpers honor inactive products.
 - New `templates/showroom-visit.html`, `assets/showroom-visit.{css,js}`, and `tools/build-showroom-visit.py` replace the visit-page email fallback with a working request UI. Art selected Contact@chimneymonkey.com and explicit HEATCRAFTER origin. The existing CF7 form 27280 receives `SOURCE: HEATCRAFTER` at the beginning of `your-message`; the server’s subject/configuration are unchanged. Public schema and CORS were checked, but actual inbox/attachment receipt remains untested. No submission was sent during QA.
