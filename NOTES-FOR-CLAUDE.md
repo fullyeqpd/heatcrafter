@@ -1,5 +1,8 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Partner rating emphasis
+Art requested a slightly shaded smaller partner map focused on stars and review volume. The showroom template/CSS now displays a large 4.9 rating, gold stars and 1,120 Google reviews (verified directly December 10, 2026), with a visible date and Google listing link. The card uses a warm neutral background and a 220px map (190px phone), while HeatCrafter retains its larger map. This is a dated snapshot, not a live API feed; refresh on page updates. The three cleaned photo siblings remain live. Preserve this in Pencil; Worker `1f2e10f3-c0c2-47c3-953b-300cb0566293`.
+
 ### 2026-12-10 — Codex — Showroom maps and lightly cleaned photos
 Art requested the Chimney Monkey map, then clarified that both maps should remain with Chimney Monkey smaller. The maintained visit template now has a large 739 Hastings HeatCrafter map and smaller 741 Hastings partner map, with its Google reviews link; they stack on phones. Three `images/showroom/*-cleaned.jpg` siblings use light AI-assisted clutter removal/exposure balancing; original photos remain intact. Worker `548af06a-e85d-4daf-a512-36cfab8c8515` is live. Desktop/mobile, source, offline form, photo hashes and both hosts' full release checks passed. Please reconcile these generated-page changes in Pencil before export; use the template/builder to preserve them. See the release receipt and HANDOVER.md.
 

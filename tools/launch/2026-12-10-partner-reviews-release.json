@@ -1,0 +1,20 @@
+{
+  "worker": "heatcrafter-web",
+  "production_version": "1f2e10f3-c0c2-47c3-953b-300cb0566293",
+  "previous_version": "548af06a-e85d-4daf-a512-36cfab8c8515",
+  "page": "https://heatcrafter.com/schedule-a-visit/#showroom-map",
+  "google_rating": 4.9,
+  "google_review_count": 1120,
+  "rating_verified_date": "2026-12-10",
+  "rating_source": "https://g.page/ChimneyMonkey",
+  "rating_is_dated_snapshot": true,
+  "source_pages_checked": 90,
+  "live_pages_per_host": 85,
+  "redirect_rules_per_host": 130,
+  "sitemap_aliases_per_host": 12,
+  "xml_exact": true,
+  "notfound_404": true,
+  "desktop_and_mobile_visual_review": true,
+  "live_cleaned_photos_loaded": 3,
+  "noindex_retained": true
+}
