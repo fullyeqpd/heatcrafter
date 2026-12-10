@@ -22,7 +22,9 @@ def check(task):
   if route=='/sitemap.xml': assert n==200 and 'xml' in ctype and body==(public/'sitemap.xml').read_bytes(),(route,n,ctype)
   elif route=='/test-unlisted-legacy-path/': assert n==404 and b'HeatCrafter' in body,(route,n)
   else:
-   assert n==200 and b'Site under construction.' in body and b'mailto:info@heatcrafter.com' in body,(route,n)
+   assert n==200 and b'Site under construction.' in body,(route,n)
+   destination=b'mailto:Contact@chimneymonkey.com' if route=='/schedule-a-visit/' else b'mailto:info@heatcrafter.com'
+   assert destination in body,(route,'contact destination')
    if route=='/contact/': assert b'hc-launch-contact' in body and b'FormSubmit' not in body,route
    if route=='/schedule-a-visit/':
     assert b'id="showroom-visit-form"' in body and b'Contact@chimneymonkey.com' in body and b'contact-forms/27280/feedback' in body,route

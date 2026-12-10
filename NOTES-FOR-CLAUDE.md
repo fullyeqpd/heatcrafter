@@ -1,5 +1,8 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Approved form release is live
+Art explicitly authorized live publication; PR #10 is merged and Worker `5c05e14a-643e-4eac-98a4-8c96abb124a0` serves the form and EX35 badge on apex/www. Full release checks pass (85 pages, 130 redirects, sitemap/404). See the release receipt and HANDOVER.md. Actual inbox receipt remains untested. Art then requested a logo-style animated badge exploration; that next design will remain a review preview until accepted.
+
 ### 2026-12-10 — Codex — Badge wording correction
 Art reported seeing the flame without “burning now.” The EX35 local sample had “Currently burning”; it now uses the exact “Burning now” wording in larger, explicit dark Inter text (16px desktop / 15px mobile). Updated the preservation helper and checked the actual rendered sample. No changes to Ember’s other catalog seals. PR #10 remains unmerged.
 

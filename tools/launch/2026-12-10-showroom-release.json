@@ -1,0 +1,21 @@
+{
+  "worker": "heatcrafter-web",
+  "production_version": "5c05e14a-643e-4eac-98a4-8c96abb124a0",
+  "previous_version": "3287c46f-5dd8-4512-ba11-c3b877d75afb",
+  "source_merge": "636c19dee36d0b726b2ade51debb8b212f2076e8",
+  "form": "https://heatcrafter.com/schedule-a-visit/#request-visit",
+  "hosts": [
+    "https://heatcrafter.com",
+    "https://www.heatcrafter.com"
+  ],
+  "checks_per_host": {
+    "live_pages": 85,
+    "redirect_rules": 130,
+    "sitemap_aliases": 12,
+    "xml_exact": true,
+    "notfound_404": true
+  },
+  "mail_receipt_tested": false,
+  "noindex_retained": true,
+  "routes_unchanged": true
+}

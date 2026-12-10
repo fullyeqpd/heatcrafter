@@ -5,7 +5,7 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Live-text round “Burning now” badge and showroom visit form are prepared in [PR #10](https://github.com/fullyeqpd/heatcrafter/pull/10); Art explicitly authorized live publication on Dec 10; deployment and verification are in progress.
+- Showroom visit form and EX35 “Burning now” badge are live on apex/www after Art’s Dec 10 authorization; PR #10 merged. Worker version: 5c05e14a-643e-4eac-98a4-8c96abb124a0. Art subsequently requested a logo-inspired animated badge concept; that revision is preview-only.
 - Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
@@ -13,6 +13,11 @@
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-10 — Codex — Showroom form published to production
+- Changed: merged PR #10 and deployed Worker version `5c05e14a-643e-4eac-98a4-8c96abb124a0`. Live form: https://heatcrafter.com/schedule-a-visit/#request-visit. EX35 has the readable “Burning now” badge. Release receipt: `tools/launch/2026-12-10-showroom-release.json`.
+- Check: apex and www each passed 85 page checks, 130 redirects, 12 sitemap aliases, exact XML and real 404; source/offline form tests passed. Email/attachment receipt is still untested. The verifier now expects the approved Chimney Monkey destination on the visit page.
+- Next: Art disliked the tag after publication and asked to consider the existing logo style/animation. Explore a local logo-inspired revision before another publication; preserve the live form. Prior Worker version was `3287c46f-5dd8-4512-ba11-c3b877d75afb`.
 
 ### 2026-12-10 — Codex — Make Burning now wording explicit
 - Changed: EX35 review badge now reads “Burning now” in larger Inter text (16px desktop, 15px mobile), with explicit text color and block layout. The post-export helper preserves it.
