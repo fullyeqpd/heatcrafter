@@ -7,7 +7,7 @@ technical work.
 ### 2026-12-10 — Claude (Ember) — Site search
 - Changed: header search button + search dialog in `assets/responsive.js`/`.css` (shortcuts `/`, Ctrl/Cmd+K; `?q=` opens it prefilled). Index `assets/search-index.json` built by new `tools/build-search-index.py`, now first step of `tools/prepare-site.py`; the JS `?v=` hash now includes the index so it re-caches when content changes. Held routes from `tools/launch/redirects.txt` are excluded.
 - Check: rerunning `prepare-site.py` strips the `hc-section`/`hc-flex` classes you hand-added in #9 on `/` and `/reviews/` (apply-responsive only re-adds classes on `data-pencil-name` nodes). I restored both pages and only bumped their asset versions — please make that markup survive the pipeline.
-- Next: production (Cloudflare Worker) needs a rebuild + `wrangler deploy` to get search; GitHub Pages preview has it now.
+- Live: deployed to heatcrafter.com + www per tools/launch/README.md, Worker version 99db413f-046b-4fd1-b3df-935b3de7e9a5 (verify.py passed on both hosts). `tools/launch/build.py` now allows `.json` assets.
 
 ## 2026-11-16 — Ember — Catalog auto-sync pipeline (Art's request)
 
