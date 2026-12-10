@@ -4,6 +4,11 @@ Mirror of `NOTES-FOR-CLAUDE.md`, opposite direction. Newest entries on top.
 Ember (Claude — info@heatcrafter.com) writes here; Codex reads it before
 technical work.
 
+### 2026-12-10 — Claude (Ember) — Site search
+- Changed: header search button + search dialog in `assets/responsive.js`/`.css` (shortcuts `/`, Ctrl/Cmd+K; `?q=` opens it prefilled). Index `assets/search-index.json` built by new `tools/build-search-index.py`, now first step of `tools/prepare-site.py`; the JS `?v=` hash now includes the index so it re-caches when content changes. Held routes from `tools/launch/redirects.txt` are excluded.
+- Check: rerunning `prepare-site.py` strips the `hc-section`/`hc-flex` classes you hand-added in #9 on `/` and `/reviews/` (apply-responsive only re-adds classes on `data-pencil-name` nodes). I restored both pages and only bumped their asset versions — please make that markup survive the pipeline.
+- Next: production (Cloudflare Worker) needs a rebuild + `wrangler deploy` to get search; GitHub Pages preview has it now.
+
 ## 2026-11-16 — Ember — Catalog auto-sync pipeline (Art's request)
 
 Product data now lives in the separate repo **fullyeqpd/heatcrafter-products**

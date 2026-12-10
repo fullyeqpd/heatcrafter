@@ -5,7 +5,8 @@ import re, json, hashlib, html as escape
 from export_markup import ExportMarkup, replace_ranges
 ROOT=Path(__file__).resolve().parents[1]
 CSS_VERSION=hashlib.sha256((ROOT/'assets/responsive.css').read_bytes()).hexdigest()[:10]
-JS_VERSION=hashlib.sha256((ROOT/'assets/responsive.js').read_bytes()).hexdigest()[:10]
+# The search index is fetched with the JS version, so it is part of that hash.
+JS_VERSION=hashlib.sha256((ROOT/'assets/responsive.js').read_bytes()+((ROOT/'assets/search-index.json').read_bytes() if (ROOT/'assets/search-index.json').exists() else b'')).hexdigest()[:10]
 
 def px(value):
     try:return float(value.removesuffix('px'))
