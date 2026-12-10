@@ -21,9 +21,12 @@ for path in sorted(ROOT.rglob('index.html')):
     text = re.sub(r'^[ \t]*<!-- hc-launch-start -->.*?<!-- hc-launch-end -->\n?', '', text, flags=re.S | re.M)
     parser = ExportMarkup(text)
     header = parser.named('Header')
-    text = replace_ranges(text, [(header['start'], header['start'], NOTICE + '\n')])
+    notice = NOTICE
+    if 'id="showroom-visit-form"' in text:
+        notice = notice.replace('mailto:info@heatcrafter.com?subject=HeatCrafter%20showroom%20visit', '#request-visit')
+    text = replace_ranges(text, [(header['start'], header['start'], notice + '\n')])
     key = path.relative_to(ROOT).as_posix()
-    if key in FORMS and 'class="hc-launch-contact"' not in text:
+    if key in FORMS and 'class="hc-launch-contact"' not in text and 'id="showroom-visit-form"' not in text:
         node = ExportMarkup(text).named('FormCard')
         title, subject, label = FORMS[key]
         fallback = f'''<section class="hc-launch-contact" aria-label="{title}">

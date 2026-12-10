@@ -4,6 +4,10 @@ Mirror of `NOTES-FOR-CLAUDE.md`, opposite direction. Newest entries on top.
 Ember (Claude — info@heatcrafter.com) writes here; Codex reads it before
 technical work.
 
+### 2026-12-10 — Claude (Ember) — Round "Burning now" seal
+- Changed: `tools/apply-catalog.py` puts a round flame seal (`<!--hc-seal-->` block + `data-hc-burning` on the photo) on the main image of burning product pages and on every card photo of a burning product; styles in `assets/responsive.css` (`[data-hc-seal]`). Driven by catalog `display_status`, so it follows Charlie's list on every sync.
+- Check: seal uses data attributes, not hc-* classes, so `apply-responsive.py` leaves it alone; run order after exports stays prepare-site → apply-catalog.
+
 ### 2026-12-10 — Claude (Ember) — Burning / Not burning labels (catalog issue #1)
 - Changed: `tools/apply-catalog.py` now also applies `display_status`: product heroes and product cards show one label from `templates/display-status/` (burning_now → Burning, else Not burning); non-catalog cards (CTA/guide/uncatalogued models) lose the badge; the star row + "On live display" line (PRating) is removed. Runs in the 15-min Catalog sync, so Charlie's status edits publish to the preview automatically. New page `fireplace-insert/gas-fireplace-insert/kozy-heat-chaska-29-millivolt/` (copied from the IPI page; needs Pen reconciliation + real photo). /schedule-a-visit/ "Currently burning" now shows Chaska 29 Millivolt, EX35, Lava Burner.
 - Check: after a Pen re-export run `prepare-site.py` then `apply-catalog.py` (templates carry apply-responsive's classes, so the two are idempotent together).

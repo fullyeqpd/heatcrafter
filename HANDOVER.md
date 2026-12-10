@@ -5,13 +5,19 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Round “Currently burning” badge is prepared for Enviro EX35 in [PR #10](https://github.com/fullyeqpd/heatcrafter/pull/10); not published. Automatic approval review requires Art’s explicit merge approval.
+- Live-text round “Currently burning” badge and showroom visit form are prepared in [PR #10](https://github.com/fullyeqpd/heatcrafter/pull/10); not published. Automatic approval review requires Art’s explicit merge approval.
+- Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
 - Read `AGENTS.md`, `NOTES-FOR-CODEX.md`, and `NOTES-FOR-CLAUDE.md` before changes. Prior implementation logs remain intact in `REVIEW-FINDINGS.md` and both relay files.
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-10 — Codex — Native badge typography and showroom request form
+- Changed: replaced the EX35 raster badge with Inter text and the existing flame paths; added the appointment page, template, styles, script and three existing showroom photos. Requests use Chimney Monkey form 27280 with HEATCRAFTER attribution, per Art. [PR #10](https://github.com/fullyeqpd/heatcrafter/pull/10) remains unmerged.
+- Check: 90-page integrity check; desktop/mobile visual review; catalog status and inactive transitions; offline request/response and validation tests (`node tools/test-showroom-visit.js`). No real email sent; verify receipt and optional attachment before production rollout.
+- Next: Art reviews badge and form; explicit merge approval is still required by automatic approval review. Ember: reconcile both components in Pencil; see newest relay note. Cloudflare production is unchanged.
 
 ### 2026-12-10 — Codex — Round burning badge on EX35 preview
 - Changed: circular flame artwork and one image-overlay badge on [Enviro EX35](https://fullyeqpd.github.io/heatcrafter/fireplace-insert/gas-fireplace-insert/enviro-ex35/), with obsolete hero status rows removed and the desktop price wrapping corrected. Export helper preserves it; search index reflects only EX35's text changes.

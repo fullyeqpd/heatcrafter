@@ -55,7 +55,7 @@ def apply_display_status(html, products, page_pid):
     """Swap every card/hero status badge for the catalog's Burning / Not burning label."""
     tpl = {k: open(os.path.join(TEMPLATES, k + ".html")).read().strip()
            for k in ("card-burning", "card-not", "hero-burning", "hero-not")}
-    burning = lambda pid: bool(pid) and products[pid].get("display_status") == "burning_now"
+    burning = lambda pid: bool(pid) and products[pid].get("active", True) and products[pid].get("display_status") == "burning_now"
     text = lambda m: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m)).strip()
     # Whitespace-insensitive; templates carry the same hc-* classes apply-responsive.py assigns.
     same = lambda a, b: re.sub(r"\s+", " ", a) == re.sub(r"\s+", " ", b)
@@ -85,6 +85,48 @@ def apply_display_status(html, products, page_pid):
         elif n["name"] == "PRating" and "end" in n and "live display" in text(p.markup(n)).lower():
             edits.append((n["start"], n["end"], ""))
     return replace_ranges(html, edits) if edits else html
+
+SEAL_RE = re.compile(r"<!--hc-seal-->.*?<!--/hc-seal-->", re.S)
+
+def seal(n, size):
+    """Round 'Burning now' sticker with a flame; ids unique per page."""
+    return ('<!--hc-seal--><div data-hc-seal="%s" role="img" aria-label="Burning now in our Buffalo Grove display room">'
+            '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'
+            '<circle cx="50" cy="50" r="48" fill="#BC4A26"/>'
+            '<circle cx="50" cy="50" r="44.5" fill="none" stroke="#F6D9B8" stroke-width="1" opacity=".8"/>'
+            '<path id="hc-seal-arc-%d" d="M50 50 m-34.5 0 a34.5 34.5 0 1 1 69 0 a34.5 34.5 0 1 1 -69 0" fill="none"/>'
+            '<text fill="#FFF4E6" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="800" letter-spacing="1">'
+            '<textPath href="#hc-seal-arc-%d" startOffset="0" textLength="214" lengthAdjust="spacing">BURNING NOW • BURNING NOW •</textPath></text>'
+            '<g transform="translate(-24.6 -60.2) scale(.6)">'
+            '<path fill="#FFD05D" d="M122 213 C108 213 102 203 104 189 C101 178 110 165 116 158 C113 153 115 148 117 145 C124 151 127 158 126 165 C131 162 132 158 131 154 C134 167 144 178 144 191 C146 204 136 213 122 213 Z"/>'
+            '<path fill="#FFF4BF" d="M121 208 C112 204 113 196 117 190 C121 184 122 180 121 176 C131 184 128 190 132 195 C136 202 129 209 121 208 Z"/>'
+            '</g></svg></div><!--/hc-seal-->') % (size, n, n)
+
+def apply_seals(html, products, page_pid):
+    """Put the round flame seal on the photo of every burning product (hero + cards)."""
+    clean = SEAL_RE.sub("", html).replace(" data-hc-burning", "")
+    burning = lambda pid: bool(pid) and products[pid].get("active", True) and products[pid].get("display_status") == "burning_now"
+    text = lambda m: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m)).strip()
+    p = ExportMarkup(clean); edits = []; count = 0
+    def mark(img, size):
+        nonlocal count
+        count += 1
+        edits.append((img["start"] + 4, img["start"] + 4, " data-hc-burning"))
+        edits.append((img["open_end"], img["open_end"], seal(count, size)))
+    if page_pid and burning(page_pid):
+        img = next((n for n in p.nodes if n["name"] == "MainImage"), None)
+        if img and 'class="burning-preview-badge"' not in p.markup(img): mark(img, "lg")
+    for n in p.nodes:
+        if n["name"] != "CardName" or not burning(card_product(text(p.markup(n)), products)): continue
+        root = n
+        for _ in range(6):
+            root = root["parent"]
+            if root is None: break
+            img = next((x for x in p.nodes if root["start"] <= x["start"] < root.get("end", 0)
+                        and x["tag"] == "div" and "url(" in x["attrs"].get("style", "")), None)
+            if img:
+                mark(img, "sm"); break
+    return replace_ranges(clean, edits) if edits else clean
 
 TEXT_RE = r'(class="hc-text[^"]*">)(\s*)([^<]*?)(\s*)(</div>)'
 
@@ -138,7 +180,7 @@ def main():
             if old is not None and old != p["price"]["note"]:
                 drift.append(f"{p['site_page']}: note {old!r} -> {p['price']['note']!r}")
         before = html
-        html = apply_display_status(html, products, pid)
+        html = apply_seals(apply_display_status(html, products, pid), products, pid)
         if html != before:
             drift.append(f"{p['site_page']}: showroom label -> {'Burning' if p.get('display_status') == 'burning_now' else 'Not burning'}")
         if html != orig and not args.check:
@@ -164,7 +206,9 @@ def main():
                 drift.append(f"{os.path.relpath(page, args.site)}: card {name!r} {old!r} -> {products[hit]['price']['display']!r}")
             html = new_html
         before = html
-        html = apply_display_status(html, products, None)
+        page_pid = next((pid for pid, q in products.items() if q.get("site_page") and
+                         os.path.normpath(os.path.join(args.site, q["site_page"], "index.html")) == os.path.normpath(page)), None)
+        html = apply_seals(apply_display_status(html, products, None), products, page_pid)
         if html != before:
             drift.append(f"{os.path.relpath(page, args.site)}: card showroom labels")
         if html != orig and not args.check:

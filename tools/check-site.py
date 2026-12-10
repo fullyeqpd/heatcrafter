@@ -22,8 +22,11 @@ for path in pages:
         target=(path.parent/url.split('#')[0].split('?')[0]).resolve()
         assert target.exists(),f'{path.relative_to(ROOT)}: missing {url}'
 assert 'class="hc-sister-page"' in (ROOT/'about-chimney-monkey/index.html').read_text()
-for target in ('contact', 'schedule-a-visit'):
+for target in ('contact',):
     content=(ROOT/target/'index.html').read_text()
     assert 'class="hc-launch-contact"' in content and 'mailto:info@heatcrafter.com' in content,target
     assert 'data-pencil-name="FormSubmit"' not in content,target
+visit=(ROOT/'schedule-a-visit/index.html').read_text()
+assert 'id="showroom-visit-form"' in visit and 'Contact@chimneymonkey.com' in visit
+assert 'class="hc-launch-contact"' not in visit
 print(f'Checked {len(pages)} pages: responsive entry points, sister links, local targets/assets, and noindex preserved.')
