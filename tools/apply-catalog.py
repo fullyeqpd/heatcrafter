@@ -55,11 +55,19 @@ def apply_display_status(html, products, page_pid):
     """Swap every card/hero status badge for the catalog's Burning / Not burning label."""
     tpl = {k: open(os.path.join(TEMPLATES, k + ".html")).read().strip()
            for k in ("card-burning", "card-not", "hero-burning", "hero-not")}
-    burning = lambda pid: bool(pid) and products[pid].get("display_status") == "burning_now"
+    burning = lambda pid: bool(pid) and products[pid].get("active", True) and products[pid].get("display_status") == "burning_now"
     text = lambda m: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m)).strip()
     # Whitespace-insensitive; templates carry the same hc-* classes apply-responsive.py assigns.
     same = lambda a, b: re.sub(r"\s+", " ", a) == re.sub(r"\s+", " ", b)
     p = ExportMarkup(html); edits = []
+    # Art's EX35 round-badge preview replaces the standard hero label. If Charlie
+    # changes its status, remove the flame and restore the ordinary catalog label.
+    if page_pid == "enviro-ex35" and 'class="burning-preview-badge"' in html:
+        if not burning(page_pid) or not products[page_pid].get("active", True):
+            badge = next(n for n in p.nodes if n["attrs"].get("class") == "burning-preview-badge")
+            edits.append((badge["start"], badge["end"], ""))
+            price_row = p.named("PriceRow")
+            edits.append((price_row["start"], price_row["start"], tpl["hero-not"]))
     for n in p.nodes:
         if n["name"] == "DisplayStatus" and "end" in n:
             card, name = n["parent"], ""
@@ -97,7 +105,7 @@ def seal(n, size):
 def apply_seals(html, products, page_pid):
     """Put the round flame seal on the photo of every burning product (hero + cards)."""
     clean = SEAL_RE.sub("", html).replace(" data-hc-burning", "")
-    burning = lambda pid: bool(pid) and products[pid].get("display_status") == "burning_now"
+    burning = lambda pid: bool(pid) and products[pid].get("active", True) and products[pid].get("display_status") == "burning_now"
     text = lambda m: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m)).strip()
     p = ExportMarkup(clean); edits = []; count = 0
     def mark(img, size):
@@ -107,7 +115,7 @@ def apply_seals(html, products, page_pid):
         edits.append((img["open_end"], img["open_end"], seal(count, size)))
     if page_pid and burning(page_pid):
         img = next((n for n in p.nodes if n["name"] == "MainImage"), None)
-        if img: mark(img, "lg")
+        if img and 'class="burning-preview-badge"' not in p.markup(img): mark(img, "lg")
     for n in p.nodes:
         if n["name"] != "CardName" or not burning(card_product(text(p.markup(n)), products)): continue
         root = n

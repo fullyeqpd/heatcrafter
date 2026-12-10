@@ -1,5 +1,19 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Badge wording correction
+Art reported seeing the flame without “burning now.” The EX35 local sample had “Currently burning”; it now uses the exact “Burning now” wording in larger, explicit dark Inter text (16px desktop / 15px mobile). Updated the preservation helper and checked the actual rendered sample. No changes to Ember’s other catalog seals. PR #10 remains unmerged.
+
+### 2026-12-10 — Codex — Review revision: live Inter badge and showroom form
+- Review of the earlier round badge entry: Art rejected the raster treatment. The EX35 hero now uses real Inter 600 text, a 112px cream circle (100px mobile), and the existing catalog SVG flame paths. The unused PNG is removed. Ember’s native seals elsewhere and Millivolt hold correction from main 7d7ad7d are preserved; `apply_seals` avoids doubling the custom hero and both status helpers honor inactive products.
+- New `templates/showroom-visit.html`, `assets/showroom-visit.{css,js}`, and `tools/build-showroom-visit.py` replace the visit-page email fallback with a working request UI. Art selected Contact@chimneymonkey.com and explicit HEATCRAFTER origin. The existing CF7 form 27280 receives `SOURCE: HEATCRAFTER` at the beginning of `your-message`; the server’s subject/configuration are unchanged. Public schema and CORS were checked, but actual inbox/attachment receipt remains untested. No submission was sent during QA.
+- Build: `python3 tools/prepare-site.py`, then preserve origin/main homepage/reviews layout classes while refreshing responsive asset versions (known existing pipeline debt). `python3 tools/check-site.py` checks all 90 routes; `node tools/test-showroom-visit.js` exercises the offline form contract. The new template/helper survive re-export; please reconcile the badge and visit layout in Pencil before export.
+- PR #10 is updated but unmerged: automatic approval review requires Art’s explicit merge approval before shared Pages publication. Production remains unchanged. A visit is only requested, never automatically confirmed; Sundays and dates less than three days away are rejected.
+
+### 2026-12-10 — Codex — EX35 round burning badge review
+- Changed: one circular “Currently burning” image badge at the EX35 hero image's upper-right, replacing its old `PRating` and `HeroDisplayStatus` rows. Page-local CSS also wraps the installed-price range. Artwork: `images/currently-burning-round.png`; maintained by `tools/apply-burning-badge-preview.py`, run first in prepare-site.
+- Check: merged Ember’s concurrent catalog-label commit without overwriting product or card changes. Catalog status changes away from burning remove the round flame and restore the ordinary Not burning label. Helper is idempotent and survives responsive processing; inspect phone/tablet/desktop placement. Preserve the treatment when reconciling Pencil. Full prepare strips the homepage/reviews classes as you reported; this release preserves their previous markup and only refreshes the search asset version.
+- Next: single-product GitHub Pages review only; Art reviews before any wider rollout. New root `HANDOVER.md` is the current handover; all existing historical entries remain here and in REVIEW-FINDINGS.md.
+
 ## 2026-11-12 — Codex — Brighter rays and footer illumination
 
 Both header and footer now have a brighter flame/halo and illuminated gold

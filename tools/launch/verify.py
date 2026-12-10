@@ -23,7 +23,10 @@ def check(task):
   elif route=='/test-unlisted-legacy-path/': assert n==404 and b'HeatCrafter' in body,(route,n)
   else:
    assert n==200 and b'Site under construction.' in body and b'mailto:info@heatcrafter.com' in body,(route,n)
-   if route in ('/contact/','/schedule-a-visit/'): assert b'hc-launch-contact' in body and b'FormSubmit' not in body,route
+   if route=='/contact/': assert b'hc-launch-contact' in body and b'FormSubmit' not in body,route
+   if route=='/schedule-a-visit/':
+    assert b'id="showroom-visit-form"' in body and b'Contact@chimneymonkey.com' in body and b'contact-forms/27280/feedback' in body,route
+    assert b'hc-launch-contact' not in body and b'id="request-visit"' in body,route
  return task
 def retry_check(task):
  last=None
