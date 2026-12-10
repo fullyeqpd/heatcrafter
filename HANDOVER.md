@@ -5,7 +5,7 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Live on apex/www: showroom form, animated EX35 logo badge, mobile header, logo sharing metadata, lightly cleaned showroom photos, and both maps (HeatCrafter primary; Chimney Monkey smaller with review link). Worker `1f2e10f3-c0c2-47c3-953b-300cb0566293`; the smaller partner card now has a warm shaded background and prominent dated Google rating/count. Latest receipt: `tools/launch/2026-12-10-partner-reviews-release.json`. PRs #11–#13 are merged.
+- Live on apex/www: showroom form, animated EX35 logo badge, mobile header, logo sharing metadata, lightly cleaned showroom photos, and both maps (HeatCrafter primary; Chimney Monkey smaller with review link). Worker `c34b33ae-7928-46e5-bc1e-b83e6ef4df41`; map cards now align at equal desktop heights, with the narrower partner card retaining its shaded review panel. Latest receipt: `tools/launch/2026-12-10-map-heights-release.json`. PRs #11–#14 are merged.
 - Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
@@ -13,6 +13,11 @@
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-10 — Codex — Match map column heights
+- Changed: `assets/showroom-visit.css` stretches both desktop cards to matching top/bottom edges and lets the partner map fill the remaining height. Rebuilt the visit page’s CSS version; published https://heatcrafter.com/schedule-a-visit/#showroom-map.
+- Check: both live cards measure 609.99px high at 1280px; 390px retains compact stacked maps with no overflow. Builder idempotency, 90-page integrity and full apex/www release checks passed. Worker `c34b33ae-7928-46e5-bc1e-b83e6ef4df41`; receipt in `tools/launch/2026-12-10-map-heights-release.json`.
+- Next: Ember should preserve this sizing when reconciling Pencil. Existing Google rating snapshot and untested form receipt notes still apply.
 
 ### 2026-12-10 — Codex — Shaded partner card emphasizes Google reviews
 - Changed: https://heatcrafter.com/schedule-a-visit/#showroom-map now emphasizes Chimney Monkey’s verified 4.9 stars / 1,120 Google reviews in a smaller warm shaded card; HeatCrafter’s map remains primary. Snapshot is visibly dated December 10, 2026 and links to Google. Maintained in the showroom template/CSS.
