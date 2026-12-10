@@ -5,7 +5,7 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- The showroom form and logo-inspired animated EX35 “Burning now” badge are live on apex/www. Worker version `37087bbb-6d47-4c5c-a539-21bf6f5c0510` includes the narrow-phone header fix. Published source is on `codex/logo-burning-badge-concept`; PRs #11/#12 remain unmerged due to the explicit merge-approval requirement.
+- Live on apex/www: showroom form, logo-inspired EX35 burning badge, narrow-phone header fix, and logo sharing metadata. Worker version `5a67608d-3318-4a2f-b5b7-5e2329449458`. Release sources and receipts are tracked in Art-approved PRs #11/#12; the former merge-approval gate was cleared explicitly.
 - Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
@@ -13,6 +13,11 @@
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-10 — Codex — Logo previews on shared links
+- Changed: published a 1200×630 card using the original logo/wordmark, plus static Open Graph and Twitter metadata on every page. `tools/apply-share-metadata.py` preserves this after exports; artwork source is `templates/share-card.html`. Worker: `5a67608d-3318-4a2f-b5b7-5e2329449458`; receipt: `tools/launch/2026-12-10-share-release.json`.
+- Check: 90 source pages passed metadata/integrity checks; live crawler requests to home, visit and EX35 on apex/www receive the logo metadata and exact image bytes. Both hosts passed 85 page, 130 redirect, 12 sitemap alias, XML and 404 checks. No real social message or form email was sent.
+- Next: Art explicitly approved PRs #11/#12; #11 merged and this entry accompanies the approved #12 consolidation. Older messaging previews can remain cached; actual inbox receipt is still untested.
 
 ### 2026-12-10 — Codex — Animated logo badge live, mobile verified
 - Changed: Art explicitly requested live publication. Deployed Worker `37087bbb-6d47-4c5c-a539-21bf6f5c0510` with the logo-inspired animated EX35 badge. Fixed header branding wrapping/clipping at 320px in `assets/responsive.css`, with refreshed CSS versions across pages. Receipt: `tools/launch/2026-12-10-logo-release.json`.
