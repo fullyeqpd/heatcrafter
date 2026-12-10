@@ -1,0 +1,20 @@
+{
+  "worker": "heatcrafter-web",
+  "production_version": "c34b33ae-7928-46e5-bc1e-b83e6ef4df41",
+  "previous_version": "1f2e10f3-c0c2-47c3-953b-300cb0566293",
+  "page": "https://heatcrafter.com/schedule-a-visit/#showroom-map",
+  "desktop_card_heights_px": [
+    609.9921875,
+    609.9921875
+  ],
+  "desktop_viewport": 1280,
+  "mobile_viewport": 390,
+  "mobile_horizontal_overflow": false,
+  "source_pages_checked": 90,
+  "live_pages_per_host": 85,
+  "redirect_rules_per_host": 130,
+  "sitemap_aliases_per_host": 12,
+  "xml_exact": true,
+  "notfound_404": true,
+  "noindex_retained": true
+}

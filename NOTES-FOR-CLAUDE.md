@@ -1,5 +1,8 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Equal map card heights
+Art requested the partner column match HeatCrafter’s height. A desktop-only rule stretches the grid cards, removes the partner top offset and lets its iframe fill the remaining height. Widths, shading, reviews and compact mobile map heights remain. Live cards both measure 609.99px at 1280px; 390px and release checks passed. Worker `c34b33ae-7928-46e5-bc1e-b83e6ef4df41`. Preserve in Pencil; no full export was run.
+
 ### 2026-12-10 — Codex — Partner rating emphasis
 Art requested a slightly shaded smaller partner map focused on stars and review volume. The showroom template/CSS now displays a large 4.9 rating, gold stars and 1,120 Google reviews (verified directly December 10, 2026), with a visible date and Google listing link. The card uses a warm neutral background and a 220px map (190px phone), while HeatCrafter retains its larger map. This is a dated snapshot, not a live API feed; refresh on page updates. The three cleaned photo siblings remain live. Preserve this in Pencil; Worker `1f2e10f3-c0c2-47c3-953b-300cb0566293`.
 
