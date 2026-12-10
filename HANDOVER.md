@@ -5,7 +5,7 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Showroom visit form and EX35 “Burning now” badge are live on apex/www after Art’s Dec 10 authorization; PR #10 merged. Worker version: 5c05e14a-643e-4eac-98a4-8c96abb124a0. Art subsequently requested a logo-inspired animated badge concept; that revision is preview-only.
+- Showroom visit form and EX35 “Burning now” badge are live on apex/www after Art’s Dec 10 authorization; PR #10 merged. Worker version: 5c05e14a-643e-4eac-98a4-8c96abb124a0. Art subsequently requested a logo-inspired animated badge concept; that revision is prepared on `codex/logo-burning-badge-concept`, preview-only.
 - Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
@@ -13,6 +13,11 @@
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-10 — Codex — Logo-inspired burning badge concept
+- Changed: EX35 local preview uses the original bear-and-flame logo artwork, reuses the header’s gold illumination with unique SVG IDs, and keeps “Burning now” as live Inter text. Maintained by `tools/apply-burning-badge-preview.py`; no new production deployment.
+- Check: desktop and 390px visual review, one brief 3.6-second ignition then a still state, reduced-motion behavior, unique SVG IDs, builder idempotency and 90-page integrity check passed.
+- Next: Art reviews this concept before publication. The live showroom form remains verified. Release-documentation PR #11 was blocked from merging by automatic approval review pending explicit approval; this concept branch builds on that receipt.
 
 ### 2026-12-10 — Codex — Showroom form published to production
 - Changed: merged PR #10 and deployed Worker version `5c05e14a-643e-4eac-98a4-8c96abb124a0`. Live form: https://heatcrafter.com/schedule-a-visit/#request-visit. EX35 has the readable “Burning now” badge. Release receipt: `tools/launch/2026-12-10-showroom-release.json`.

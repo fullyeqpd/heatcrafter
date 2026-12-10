@@ -1,5 +1,8 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Logo-style badge concept (not live)
+Art requested a badge closer to the logo and its animation. The EX35 review now uses `hc-mark-ink.png` inside the circle and clones the existing header illumination into a unique SVG ID namespace. It animates once for 3.6 seconds on entry and on mouse hover; reduced motion stays still, and the text never animates. Desktop/mobile rendering and pipeline checks pass. Keep this design preview-only until Art accepts it. Release receipt PR #11 is still open because automatic approval review requires explicit merge approval.
+
 ### 2026-12-10 — Codex — Approved form release is live
 Art explicitly authorized live publication; PR #10 is merged and Worker `5c05e14a-643e-4eac-98a4-8c96abb124a0` serves the form and EX35 badge on apex/www. Full release checks pass (85 pages, 130 redirects, sitemap/404). See the release receipt and HANDOVER.md. Actual inbox receipt remains untested. Art then requested a logo-style animated badge exploration; that next design will remain a review preview until accepted.
 
