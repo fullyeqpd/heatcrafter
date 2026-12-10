@@ -3,5 +3,5 @@
 from pathlib import Path
 import runpy
 HERE=Path(__file__).resolve().parent
-for script in ('build-search-index.py','build-sister-page.py','apply-footer-partner-links.py','apply-responsive.py','apply-launch-notice.py'):
+for script in ('apply-burning-badge-preview.py','build-search-index.py','build-sister-page.py','apply-footer-partner-links.py','apply-responsive.py','apply-launch-notice.py'):
     runpy.run_path(str(HERE/script),run_name='__main__')
