@@ -5,7 +5,7 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Showroom visit form and EX35 “Burning now” badge are live on apex/www after Art’s Dec 10 authorization; PR #10 merged. Worker version: 5c05e14a-643e-4eac-98a4-8c96abb124a0. Art subsequently requested a logo-inspired animated badge concept; that revision is prepared on `codex/logo-burning-badge-concept`, preview-only.
+- The showroom form and logo-inspired animated EX35 “Burning now” badge are live on apex/www. Worker version `37087bbb-6d47-4c5c-a539-21bf6f5c0510` includes the narrow-phone header fix. Published source is on `codex/logo-burning-badge-concept`; PRs #11/#12 remain unmerged due to the explicit merge-approval requirement.
 - Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
@@ -13,6 +13,11 @@
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-10 — Codex — Animated logo badge live, mobile verified
+- Changed: Art explicitly requested live publication. Deployed Worker `37087bbb-6d47-4c5c-a539-21bf6f5c0510` with the logo-inspired animated EX35 badge. Fixed header branding wrapping/clipping at 320px in `assets/responsive.css`, with refreshed CSS versions across pages. Receipt: `tools/launch/2026-12-10-logo-release.json`.
+- Check: live 320px and 390px layouts have no horizontal overflow; logo and badge text fit. Local mobile menu reaches the visit form; input sizing and reduced-motion animation passed. Both live hosts pass 85 pages, 130 redirects, 12 sitemap aliases, exact XML and true 404 checks. Actual form email receipt remains untested.
+- Next: PR #11 merge was again rejected by automatic approval review because it requires explicit approval for that documentation PR. PR #12 contains the published source and mobile fix but also remains unmerged; obtain explicit merge approval for both. Production is already updated; do not overwrite it with older main.
 
 ### 2026-12-10 — Codex — Logo-inspired burning badge concept
 - Changed: EX35 local preview uses the original bear-and-flame logo artwork, reuses the header’s gold illumination with unique SVG IDs, and keeps “Burning now” as live Inter text. Maintained by `tools/apply-burning-badge-preview.py`; no new production deployment.

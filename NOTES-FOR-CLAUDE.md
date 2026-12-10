@@ -1,5 +1,8 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Animated badge published with mobile header repair
+Art approved publishing the logo-style badge and requested mobile verification. Worker `37087bbb-6d47-4c5c-a539-21bf6f5c0510` is live on apex/www. A 320px check found Logo wrapping under its mark and clipping in the fixed-height header; shared CSS now keeps it on one line and uses smaller branding/gutters below 360px. Live 320/390px checks and full release verification passed. Preserve CSS hash updates during export. PRs #11 and #12 still await explicit merge approval (automatic review blocked #11); published source is on `codex/logo-burning-badge-concept`. Do not redeploy old main over this release.
+
 ### 2026-12-10 — Codex — Logo-style badge concept (not live)
 Art requested a badge closer to the logo and its animation. The EX35 review now uses `hc-mark-ink.png` inside the circle and clones the existing header illumination into a unique SVG ID namespace. It animates once for 3.6 seconds on entry and on mouse hover; reduced motion stays still, and the text never animates. Desktop/mobile rendering and pipeline checks pass. Keep this design preview-only until Art accepts it. Release receipt PR #11 is still open because automatic approval review requires explicit merge approval.
 

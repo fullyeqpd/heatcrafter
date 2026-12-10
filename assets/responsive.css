@@ -224,6 +224,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="link"]:focus-v
 }
 @media(max-width:599px) {
   [data-pencil-name="Header"] [data-pencil-name="LogoMark"] {width:36px!important;height:41px!important;}
+  [data-pencil-name="Header"] [data-pencil-name="Logo"] {flex-wrap:nowrap!important;}
+}
+@media(max-width:359px) {
+  [data-pencil-name="Header"] {padding:14px 12px!important;gap:8px!important;}
+  [data-pencil-name="Header"] [data-pencil-name="Logo"] {gap:6px!important;flex-shrink:0!important;}
+  [data-pencil-name="Header"] [data-pencil-name="LogoMark"] {width:28px!important;height:32px!important;}
+  [data-pencil-name="Header"] [data-pencil-name="LogoWord"] {font-size:14px!important;}
+  [data-pencil-name="Header"] [data-pencil-name="LogoTag"] {font-size:7px!important;letter-spacing:1px!important;}
 }
 @media(prefers-reduced-motion:reduce) {
   .hc-logo-rays,.hc-logo-halo,.hc-logo-flame,.hc-logo-core {animation:none!important;transform:none!important;}

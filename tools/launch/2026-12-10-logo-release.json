@@ -1,0 +1,24 @@
+{
+  "worker": "heatcrafter-web",
+  "production_version": "37087bbb-6d47-4c5c-a539-21bf6f5c0510",
+  "previous_version": "5c05e14a-643e-4eac-98a4-8c96abb124a0",
+  "source_branch": "codex/logo-burning-badge-concept",
+  "badge": "https://heatcrafter.com/fireplace-insert/gas-fireplace-insert/enviro-ex35/",
+  "form": "https://heatcrafter.com/schedule-a-visit/#request-visit",
+  "mobile_widths_verified": [
+    320,
+    390
+  ],
+  "mobile_no_horizontal_overflow": true,
+  "reduced_motion_verified": true,
+  "checks_per_host": {
+    "live_pages": 85,
+    "redirect_rules": 130,
+    "sitemap_aliases": 12,
+    "xml_exact": true,
+    "notfound_404": true
+  },
+  "mail_receipt_tested": false,
+  "routes_unchanged": true,
+  "noindex_retained": true
+}
