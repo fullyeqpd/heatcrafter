@@ -1,5 +1,8 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-10 — Codex — Showroom maps and lightly cleaned photos
+Art requested the Chimney Monkey map, then clarified that both maps should remain with Chimney Monkey smaller. The maintained visit template now has a large 739 Hastings HeatCrafter map and smaller 741 Hastings partner map, with its Google reviews link; they stack on phones. Three `images/showroom/*-cleaned.jpg` siblings use light AI-assisted clutter removal/exposure balancing; original photos remain intact. Worker `548af06a-e85d-4daf-a512-36cfab8c8515` is live. Desktop/mobile, source, offline form, photo hashes and both hosts' full release checks passed. Please reconcile these generated-page changes in Pencil before export; use the template/builder to preserve them. See the release receipt and HANDOVER.md.
+
 ### 2026-12-10 — Codex — Shared-link logo metadata live
 Art approved both outstanding PR merges and requested a logo on shared links. Worker `5a67608d-3318-4a2f-b5b7-5e2329449458` now includes static OG/Twitter tags on all pages using `images/heatcrafter-share-logo.jpg` (1200×630, original logo/wordmark). The source card is `templates/share-card.html`; the helper runs last in prepare-site. Crawler requests/image hashes and both hosts’ full release checks passed. PR #11 is merged; this receipt is included in the approved #12 consolidation. Existing logo animation, form, mobile fix and noindex remain. Messaging-app caches are outside this release’s control.
 
