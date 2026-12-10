@@ -5,7 +5,7 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Live on apex/www: showroom form, logo-inspired EX35 burning badge, narrow-phone header fix, and logo sharing metadata. Worker version `5a67608d-3318-4a2f-b5b7-5e2329449458`. Release sources and receipts are tracked in Art-approved PRs #11/#12; the former merge-approval gate was cleared explicitly.
+- Live on apex/www: showroom form, animated EX35 logo badge, mobile header, logo sharing metadata, lightly cleaned showroom photos, and both maps (HeatCrafter primary; Chimney Monkey smaller with review link). Worker `548af06a-e85d-4daf-a512-36cfab8c8515`; latest receipt: `tools/launch/2026-12-10-showroom-maps-photos-release.json`. PRs #11/#12 are merged.
 - Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
@@ -13,6 +13,11 @@
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-10 — Codex — Both showroom maps and natural photo cleanup live
+- Changed: published both maps on https://heatcrafter.com/schedule-a-visit/#showroom-map, with HeatCrafter larger and Chimney Monkey smaller, per Art. Added three lightly cleaned photo siblings while preserving originals; maintained in `templates/showroom-visit.html` and `assets/showroom-visit.css`.
+- Check: desktop/mobile visual review, 90-page source and offline form checks, exact live photo bytes, plus full release checks on apex/www passed. Receipt: `tools/launch/2026-12-10-showroom-maps-photos-release.json`; Worker `548af06a-e85d-4daf-a512-36cfab8c8515`.
+- Next: Ember should reconcile the visit page in Pencil before re-export. Actual inbox/attachment receipt remains untested; no test email was sent.
 
 ### 2026-12-10 — Codex — Logo previews on shared links
 - Changed: published a 1200×630 card using the original logo/wordmark, plus static Open Graph and Twitter metadata on every page. `tools/apply-share-metadata.py` preserves this after exports; artwork source is `templates/share-card.html`. Worker: `5a67608d-3318-4a2f-b5b7-5e2329449458`; receipt: `tools/launch/2026-12-10-share-release.json`.

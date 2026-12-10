@@ -1,0 +1,25 @@
+{
+  "worker": "heatcrafter-web",
+  "production_version": "548af06a-e85d-4daf-a512-36cfab8c8515",
+  "previous_version": "fb63ee7f-6f2a-495c-8638-09aeac22c205",
+  "initial_map_version": "6bd50348-835a-430b-90b3-6f766f0c00f0",
+  "page": "https://heatcrafter.com/schedule-a-visit/",
+  "showroom_map": "HeatCrafter, 739 Hastings Drive",
+  "smaller_partner_map": "Chimney Monkey, 741 Hastings Drive",
+  "reviews_link": "https://g.page/ChimneyMonkey",
+  "source_pages_checked": 90,
+  "live_pages_per_host": 85,
+  "redirect_rules_per_host": 130,
+  "sitemap_aliases_per_host": 12,
+  "xml_exact": true,
+  "notfound_404": true,
+  "desktop_and_mobile_visual_review": true,
+  "photo_sha256": {
+    "images/showroom/fireplace-consultation-area-cleaned.jpg": "d2fecb1f6c225a25fc199e3be58d8c4b2f2fc7d0d00b2a0f4e0f2e86564dfc7a",
+    "images/showroom/gas-log-displays-cleaned.jpg": "e38c4f35fd309923ae18e95d994111f98fc1a7919911bddb549c1f1c0ba44b61",
+    "images/showroom/display-room-overview-cleaned.jpg": "7d08f53c2e3eedeccd7df376e07db0b811c2124e72e4df1c8d99ebe99e85a9c6"
+  },
+  "photo_edit": "AI-assisted light clutter removal and exposure balance; originals retained as separate files",
+  "actual_form_email_sent": false,
+  "noindex_retained": true
+}
