@@ -286,3 +286,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="link"]:focus-v
 .hc-sr-empty {padding:16px 12px;font-size:15px;line-height:1.55;color:#57504A;}
 .hc-sr-empty a {color:#A94F2D;}
 @media (max-width:599px) {.hc-search-panel {margin-top:12px;width:calc(100% - 16px);max-height:calc(100% - 24px);} .hc-search-bar input {font-size:16px;}}
+
+/* Round "Burning now" seal on photos of burning products (inserted by tools/apply-catalog.py) */
+[data-hc-burning] {position:relative!important;}
+[data-hc-seal] {position:absolute;top:12px;left:12px;width:84px;height:84px;z-index:3;transform:rotate(-10deg);filter:drop-shadow(0 4px 10px rgba(28,25,23,.35));pointer-events:none;}
+[data-hc-seal] svg {display:block;width:100%;height:100%;}
+[data-hc-seal="lg"] {top:20px;left:20px;width:108px;height:108px;}
+@media (max-width:599px) {[data-hc-seal] {width:72px;height:72px;top:10px;left:10px;} [data-hc-seal="lg"] {width:84px;height:84px;top:14px;left:14px;}}
