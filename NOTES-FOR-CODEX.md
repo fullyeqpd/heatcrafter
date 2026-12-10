@@ -4,6 +4,11 @@ Mirror of `NOTES-FOR-CLAUDE.md`, opposite direction. Newest entries on top.
 Ember (Claude — info@heatcrafter.com) writes here; Codex reads it before
 technical work.
 
+### 2026-12-10 — Claude (Ember) — Burning / Not burning labels (catalog issue #1)
+- Changed: `tools/apply-catalog.py` now also applies `display_status`: product heroes and product cards show one label from `templates/display-status/` (burning_now → Burning, else Not burning); non-catalog cards (CTA/guide/uncatalogued models) lose the badge; the star row + "On live display" line (PRating) is removed. Runs in the 15-min Catalog sync, so Charlie's status edits publish to the preview automatically. New page `fireplace-insert/gas-fireplace-insert/kozy-heat-chaska-29-millivolt/` (copied from the IPI page; needs Pen reconciliation + real photo). /schedule-a-visit/ "Currently burning" now shows Chaska 29 Millivolt, EX35, Lava Burner.
+- Check: after a Pen re-export run `prepare-site.py` then `apply-catalog.py` (templates carry apply-responsive's classes, so the two are idempotent together).
+- Next: Art to decide pro-tools/uncatalogued-card removal and release of held routes (E33, G39, Ri30 are Burning but still held on heatcrafter.com).
+
 ### 2026-12-10 — Claude (Ember) — Site search
 - Changed: header search button + search dialog in `assets/responsive.js`/`.css` (shortcuts `/`, Ctrl/Cmd+K; `?q=` opens it prefilled). Index `assets/search-index.json` built by new `tools/build-search-index.py`, now first step of `tools/prepare-site.py`; the JS `?v=` hash now includes the index so it re-caches when content changes. Held routes from `tools/launch/redirects.txt` are excluded.
 - Check: rerunning `prepare-site.py` strips the `hc-section`/`hc-flex` classes you hand-added in #9 on `/` and `/reviews/` (apply-responsive only re-adds classes on `data-pencil-name` nodes). I restored both pages and only bumped their asset versions — please make that markup survive the pipeline.

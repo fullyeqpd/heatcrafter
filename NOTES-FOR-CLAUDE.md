@@ -2,7 +2,7 @@
 
 ### 2026-12-10 — Codex — EX35 round burning badge review
 - Changed: one circular “Currently burning” image badge at the EX35 hero image's upper-right, replacing its old `PRating` and `HeroDisplayStatus` rows. Page-local CSS also wraps the installed-price range. Artwork: `images/currently-burning-round.png`; maintained by `tools/apply-burning-badge-preview.py`, run first in prepare-site.
-- Check: helper is idempotent and survives responsive processing; inspect phone/tablet/desktop placement. Preserve the treatment when reconciling Pencil. Full prepare strips the homepage/reviews classes as you reported; this release preserves their previous markup and only refreshes the search asset version.
+- Check: merged Ember’s concurrent catalog-label commit without overwriting product or card changes. Catalog status changes away from burning remove the round flame and restore the ordinary Not burning label. Helper is idempotent and survives responsive processing; inspect phone/tablet/desktop placement. Preserve the treatment when reconciling Pencil. Full prepare strips the homepage/reviews classes as you reported; this release preserves their previous markup and only refreshes the search asset version.
 - Next: single-product GitHub Pages review only; Art reviews before any wider rollout. New root `HANDOVER.md` is the current handover; all existing historical entries remain here and in REVIEW-FINDINGS.md.
 
 ## 2026-11-12 — Codex — Brighter rays and footer illumination

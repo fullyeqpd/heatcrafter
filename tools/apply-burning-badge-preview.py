@@ -17,6 +17,12 @@ STYLE = '''<style id="hc-burning-badge-preview">
 BADGE = '<img class="burning-preview-badge" src="../../../images/currently-burning-round.png" alt="Currently burning" title="Currently burning in our Buffalo Grove showroom" width="128" height="128" decoding="async">'
 
 html = original = PAGE.read_text()
+# A later catalog change takes precedence over this visual review sample.
+status_doc = ExportMarkup(html)
+status = next((n for n in status_doc.nodes if n['name'] == 'HeroDisplayStatus'), None)
+if status and 'Not burning' in status_doc.markup(status):
+    print('EX35 round burning badge: skipped (catalog says Not burning)')
+    raise SystemExit(0)
 html = re.sub(r'<style id="hc-burning-badge-preview">.*?</style>\s*', '', html, flags=re.S)
 html = re.sub(r'<img class="burning-preview-badge"[^>]*>', '', html)
 doc = ExportMarkup(html)
