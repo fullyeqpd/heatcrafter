@@ -71,6 +71,11 @@ SCRIPT='''<script id="sweep-gallery-js">
 })();
 </script>'''
 
+# Current stock status explicitly approved by the owner.
+STOCK='Currently out of stock. Next batch coming soon.'
+def stock_status(html):
+ return html.replace(STOCK+' · 30-day returns',STOCK+'<br>30-day returns').replace('Ships nationwide in 1–2 business days · 30-day returns · crew pricing on 5+', STOCK+'<br>30-day returns · crew pricing on 5+').replace('Buy Now — $196','Out of stock — $196')
+
 def patch_page():
  original=PAGE.read_text()
  html=re.sub(r'<style id="sweep-gallery-css">.*?</style>\s*','',original,flags=re.S)
@@ -78,6 +83,9 @@ def patch_page():
  doc=ExportMarkup(html);hero=doc.named('ProdHero')
  img=next(n for n in hero['children'] if n['name']=='pimg')
  html=replace_ranges(html,[(img['start'],img['end'],gallery())])
+ html=stock_status(html)
+ # Allow the updated availability line to wrap on narrow screens.
+ html=re.sub(r'(data-pencil-name="ship"[^>]*white-space:) nowrap',r'\1 normal',html,count=1)
  html=html.replace('</head>',STYLE+'\n</head>').replace('</body>',SCRIPT+'\n</body>')
  if html!=original:PAGE.write_text(html)
 
@@ -85,7 +93,12 @@ def patch_catalog():
  original=CATALOG.read_text();doc=ExportMarkup(original);card=doc.named('Tool-Sweep Rod Caddy')
  img=next(n for n in card['children'] if n['name']=='timg')
  new=f'''<div data-pencil-name="timg" style="background:#fff; background-image:url('{src('standing','../')}'); background-position:center; background-repeat:no-repeat; background-size:contain; box-sizing:border-box; flex-shrink:0; height:230px; width:100%" class="hc-fluid" role="img" aria-label="Sweep Rod Caddy standing"></div>'''
- html=replace_ranges(original,[(img['start'],img['end'],new)])
+ # The Sweep card alone receives the matching availability label.
+ body=original[card['start']:card['end']]
+ if 'Buy Now' in body:
+  body=body.replace('Buy Now','Out of stock',1)
+ body=body[:img['start']-card['start']]+new+body[img['end']-card['start']:]
+ html=replace_ranges(original,[(card['start'],card['end'],body)])
  if html!=original:CATALOG.write_text(html)
 
 for name,_,_ in PHOTOS:assert (ROOT/'images/sootgear'/f'sweep-caddy-{name}.webp').is_file(),name
