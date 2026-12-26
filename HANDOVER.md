@@ -5,7 +5,8 @@
 - GitHub Pages is the review preview: https://fullyeqpd.github.io/heatcrafter/.
 - heatcrafter.com and www serve a separate Cloudflare construction release; merging main does not deploy production.
 - Keep noindex, the construction notice, and existing product holds until their separate review.
-- Live on apex/www: showroom form, animated EX35 logo badge, mobile header, logo sharing metadata, lightly cleaned showroom photos, and both maps (HeatCrafter primary; Chimney Monkey smaller with review link). Worker `c34b33ae-7928-46e5-bc1e-b83e6ef4df41`; map cards now align at equal desktop heights, with the narrower partner card retaining its shaded review panel. Latest receipt: `tools/launch/2026-12-10-map-heights-release.json`. PRs #11–#14 are merged.
+- Apex and www serve Worker `c501fa84-179e-4456-ac6e-dca7b739b66c` including the Sweep Rod Caddy stock update, model-aware showroom requests, usable filters, photo links and the mobile sizing fix. PRs #18 and #19 merged. See [release checks](tools/launch/2026-12-25-ux-release.json).
+- The EX35 logo badge, mobile header, branded sharing, cleaned showroom photos and equal-height maps remain. Preserve the narrower, shaded Chimney Monkey review card.
 - Visit requests reuse Chimney Monkey CF7 form 27280 to Contact@chimneymonkey.com, with SOURCE: HEATCRAFTER prefixed to the message. Actual delivery has not been tested.
 - The badge is maintained by `tools/apply-burning-badge-preview.py`, included in `tools/prepare-site.py`.
 - Charlie's catalog issue [#1](https://github.com/fullyeqpd/heatcrafter-products/issues/1) covers 22 active products; Ember has added catalog-driven labels and the Millivolt page to preview; held routes and remaining content decisions still need review.
@@ -13,6 +14,11 @@
 - Ember's Dec 10 note identifies existing homepage/reviews class loss on a full prepare run; preserve those pages' layout classes when rebuilding. That separate pipeline debt remains open.
 
 ## Log
+
+### 2026-12-25 — Codex — Product browsing and showroom requests
+- Changed: [Gas inserts](https://heatcrafter.com/fireplace-insert/gas-fireplace-insert/) and gas logs have real filters, sorting, counts and photo links. Product pages carry selections into the [visit form](https://heatcrafter.com/schedule-a-visit/?model=enviro-ex35#request-visit). Corrected EX35 input to 35,000 BTU/h on natural gas. See [relay](NOTES-FOR-CLAUDE.md) for builders and assets.
+- Check: #18 and #19 are live. All 90 source pages passed. Both hosts passed 85 pages, 130 redirects, exact CSS/JS, sitemap, noindex and 404 checks. Verified mobile photo heights, editable EX35 selection and equal desktop maps. [Receipt and rollback](tools/launch/2026-12-25-ux-release.json).
+- Next: Ember should reconcile the exported components in Pencil. Request tests were offline. Real email delivery remains unverified.
 
 ### 2026-12-10 — Codex — Match map column heights
 - Changed: `assets/showroom-visit.css` stretches both desktop cards to matching top/bottom edges and lets the partner map fill the remaining height. Rebuilt the visit page’s CSS version; published https://heatcrafter.com/schedule-a-visit/#showroom-map.
