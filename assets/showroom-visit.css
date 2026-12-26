@@ -14,3 +14,23 @@
 
 /* Align both desktop cards; let the partner map fill the remaining height. */
 @media(min-width:701px){.visit-maps{align-items:stretch}.visit-map-card{display:flex;flex-direction:column}.visit-map-partner{margin-top:0}.visit-map-copy{flex:none}.visit-map-card iframe{flex:1 0 380px}.visit-map-partner iframe{flex-basis:220px}}
+
+/* Keep optional project information out of the main booking path. */
+.visit-extras {margin:20px 0;border-block:1px solid #e1d7c9;padding:6px 0 10px}
+.visit-extras summary {padding:14px 0;cursor:pointer;font-weight:700;color:#782120;min-height:48px}
+.visit-extras[open] {padding-bottom:22px}
+.visit-preview:not([hidden]) {display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.visit-preview img {height:84px;width:96px;border-radius:8px;object-fit:cover}
+.visit-preview span {flex:1 1 120px;overflow-wrap:anywhere}
+.visit-preview button {cursor:pointer;color:#782120;border:1px solid #bda998;border-radius:8px;padding:10px 14px;min-height:44px;font:inherit;background:#fff}
+.visit-status {white-space:pre-line;scroll-margin:60px}
+.showroom-visit .visit-fields>* {min-width:0}
+.showroom-visit .visit-fields :is(select,input,textarea) {min-width:0;max-width:100%;font-size:16px}
+.showroom-visit :is(summary,button,select):focus-visible {outline:3px solid #9f3429;outline-offset:3px}
+.showroom-visit .visit-consent {cursor:pointer;min-height:44px}
+
+.showroom-visit .visit-hint,.showroom-visit .visit-privacy {font-size:14px;line-height:1.55;color:#594f45}
+.showroom-visit .visit-required {font-size:12px;color:#5b5045}
+.visit-state-zip {align-items:end}
+.showroom-visit .visit-submit {padding-inline:14px;gap:10px}
+@media(max-width:359px) {.visit-state-zip {grid-template-columns:1fr}}

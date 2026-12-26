@@ -34,4 +34,17 @@ for target in ('contact',):
 visit=(ROOT/'schedule-a-visit/index.html').read_text()
 assert 'id="showroom-visit-form"' in visit and 'Contact@chimneymonkey.com' in visit
 assert 'class="hc-launch-contact"' not in visit
+assert visit.index('name="visit-date"') < visit.index('name="your-name"') < visit.index('class="visit-extras"')
+assert 'value="enviro-ex35" data-interest="Gas inserts"' in visit
+for src, _, status in (line.split() for line in (ROOT/'tools/launch/redirects.txt').read_text().splitlines() if line.strip()):
+    if status=='302' and (ROOT/src.strip('/')/'index.html').exists():
+        assert f'value="{src.strip("/").split("/")[-1]}" data-interest=' not in visit, src
+for path in pages:
+    html=path.read_text()
+    for route in re.findall(r'data-hc-detail="([^"]+)"',html):
+        assert (ROOT/route/'index.html').is_file(), (path,route)
+    if path.parent.name=='enviro-ex35':
+        assert '35,000 BTU/h' in html and '40,000 BTU' not in html
+    if path.parent.name=='gas-log-set':
+        assert html.count('data-hc-detail=') == html.count('data-pencil-name="CardName"')
 print(f'Checked {len(pages)} pages: responsive entry points, sister links, local targets/assets, and noindex preserved.')

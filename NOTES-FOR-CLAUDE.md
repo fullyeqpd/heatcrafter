@@ -1,5 +1,9 @@
 # HeatCrafter shared implementation notes
 
+### 2026-12-25 — Codex — Catalog to showroom UX
+Keep the Pencil card, gallery, CTA and form identifiers used by `assets/responsive.js`. It replaces exported filter, sort, quote and visit placeholders with working controls, aligns prices, makes thumbnails selectable and carries the product to the visit page. Preserve the shorter mobile notice and focus styles. `tools/apply-shopping-ux.py` restores card paths on the five filter pages and the EX35 correction across category, brand, related cards and detail after export. Reconcile EX35 in Pencil with [Enviro](https://enviro.com/products/catalogue/product/?prod=EX35) at 35,000 BTU/h maximum natural gas input. The release builder fixes counts after holds.
+The showroom template/builder and dedicated assets put date and time first, restrict the model list to public detail pages, group optional fields, add photo preview and summarize accepted requests. New interests go in the HEATCRAFTER message because CF7 validates its existing choices. Do not remove address fields. Delivery remains untested. Rebuilt the search index and refreshed responsive file versions across generated pages without running the class-changing full export. Check mobile model selection, quote email, gas log links and equal map heights before the next export.
+
 ### 2026-12-10 — Codex — Equal map card heights
 Art requested the partner column match HeatCrafter’s height. A desktop-only rule stretches the grid cards, removes the partner top offset and lets its iframe fill the remaining height. Widths, shading, reviews and compact mobile map heights remain. Live cards both measure 609.99px at 1280px; 390px and release checks passed. Worker `c34b33ae-7928-46e5-bc1e-b83e6ef4df41`. Preserve in Pencil; no full export was run.
 

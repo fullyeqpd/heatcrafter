@@ -288,3 +288,220 @@
   const q = new URLSearchParams(location.search).get('q');
   if (q) open(q);
 })();
+
+/* Real controls for the exported product, category and showroom layouts. */
+(() => {
+  const root = new URL('../', document.currentScript.src);
+  const pencil = name => '[data-pencil-name="' + name + '"]';
+  const find = (name, parent = document) => parent.querySelector(pencil(name));
+  const label = node => node?.textContent.trim() || '';
+  const title = label(document.querySelector(pencil('ProductInfo')+' '+pencil('PTitle')));
+  const visit = new URL('schedule-a-visit/#request-visit', root);
+  if (title) visit.searchParams.set('model', location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).pop());
+  const quote = (name, kind = 'Quote request') =>
+    'mailto:info@heatcrafter.com?subject=' + encodeURIComponent('HeatCrafter ' + kind + (name ? ' — ' + name : ''));
+
+  // Cloning drops the exporter's generic click handler and preserves Pencil styling.
+  function link(node, href, text) {
+    const a = document.createElement('a');
+    for (const key of ['style','class','data-pencil-name']) {
+      if (node.hasAttribute(key)) a.setAttribute(key, node.getAttribute(key));
+    }
+    a.classList.add('hc-action');
+    a.href = href;
+    if (text) a.textContent = text;
+    else {
+      const copy = node.cloneNode(true);
+      for (const el of copy.querySelectorAll('[data-hc-link]')) {
+        for (const key of ['role','tabindex','data-hc-link']) el.removeAttribute(key);
+      }
+      a.append(...copy.childNodes);
+    }
+    a.addEventListener('click', event => event.stopPropagation());
+    node.replaceWith(a);
+    return a;
+  }
+
+  document.querySelectorAll('.hc-launch-visit, .hc-nav-book').forEach(a => {
+    a.href = document.getElementById('showroom-visit-form') ? '#request-visit' : visit.href;
+    a.textContent = 'Request a showroom visit';
+  });
+  document.querySelectorAll(pencil('FormCard')).forEach(card => {
+    if (!find('FormSubmit', card) || !card.closest(pencil('Schedule Form')) || card.querySelector('input,form')) return;
+    const heading = document.createElement('h3'), copy = document.createElement('p'), action = document.createElement('a');
+    heading.textContent = title || 'Plan your showroom visit';
+    copy.textContent = 'Choose a preferred date and time. Our team will contact you to confirm your visit.';
+    action.href = visit.href;
+    action.textContent = 'Request a visit →';
+    card.classList.add('hc-visit-link');
+    card.replaceChildren(heading, copy, action);
+  });
+  document.querySelectorAll(['PrimaryLabel','SecondaryLabel','BtnLabel','CardCTA','fe','ft','l'].map(pencil).join(',')).forEach(node => {
+    if (node.closest('a,button,form')) return;
+    const text = label(node).replace(/\s*→$/, '');
+    const button = /^(PrimaryLabel|SecondaryLabel|BtnLabel)$/.test(node.dataset.pencilName) ? node.parentElement : node;
+    if (/^(book|schedule|request) (a |your |my )?(private )?(showroom )?(visit|viewing)$|^visit the showroom$/i.test(text)) {
+      const a = link(button, visit.href);
+      const child = a.querySelector(pencil('SecondaryLabel'));
+      if (child && button.dataset.pencilName === 'PView') child.textContent = 'Request a showroom visit';
+    } else if (/^request (a )?quote$/i.test(text) || button.dataset.pencilName === 'PView') {
+      const name = label(find('CardName', node.closest(pencil('CardBody')) || node)) || title;
+      const kind = /quote/i.test(text) ? 'Quote request' : 'Product question';
+      const a = link(button, quote(name, kind));
+      a.setAttribute('aria-label', text + (name ? ' for ' + name : '') + ' by email');
+    }
+  });
+
+  document.querySelectorAll(pencil('CardPrice')+','+pencil('price')).forEach(el => {
+    const price = label(el).match(/^Average install price range:\s*(\$\S+)(.*)$/i);
+    if (!price) return;
+    const prefix = document.createElement('span'), amount = document.createElement('strong');
+    prefix.textContent = 'Average installed price';
+    amount.textContent = price[1];
+    const [first,second] = price[2].split(' / ');
+    el.replaceChildren(prefix,amount,first);
+    if (second) {
+      const line = document.createElement('span');
+      line.className = 'hc-second';
+      line.textContent = second;
+      el.append(line);
+    }
+    el.classList.add('hc-range');
+  });
+
+  const gallery = find('Gallery');
+  if (title && gallery) {
+    const main = find('MainImage', gallery), thumbs = find('Thumbs', gallery);
+    if (main && thumbs && main.style.backgroundImage) {
+      const sources = [...new Set([main, ...thumbs.children].map(el => el.style.backgroundImage).filter(Boolean))];
+      if (sources.length > 1) {
+        thumbs.replaceChildren();
+        thumbs.classList.add('hc-photos');
+        main.setAttribute('role','img');
+        sources.forEach((src, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.style.backgroundImage = src;
+          const caption = title + ', photo ' + (index+1) + ' of ' + sources.length;
+          button.setAttribute('aria-label','Show ' + caption);
+          button.setAttribute('aria-pressed','false');
+          button.addEventListener('click', () => {
+            if (main.style.backgroundImage !== src && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              main.animate?.([{opacity:0.78},{opacity:1}],{duration:170,easing:'ease-out'});
+            }
+            main.style.backgroundImage = src;
+            main.setAttribute('aria-label', caption + (main.querySelector('.burning-preview-badge') ? '. Burning now in our Buffalo Grove showroom.' : ''));
+            for (const b of thumbs.children) b.setAttribute('aria-pressed', String(b === button));
+          });
+          thumbs.append(button);
+        });
+        thumbs.firstElementChild.click();
+      }
+    }
+  }
+
+  const bar = find('FilterInner'), grid = find('GridWrap');
+  if (!bar || !grid || !find('FilterChips',bar)) return;
+  const cards = [...grid.querySelectorAll(pencil('CardBody'))].map((body, index) => {
+    const name = label(find('CardName', body));
+    const detail = body.dataset.hcDetail;
+    if (detail) {
+      const href = new URL(detail, root).href;
+      link(find('CardName', body), href);
+      const image = find('CardImage',body.parentElement) || body.parentElement.querySelector('[data-pencil-name^="IMG"]');
+      if (image) {
+        const a = link(image, href);
+        a.classList.add('hc-card-photo');
+        if (image.hasAttribute('data-hc-burning')) a.setAttribute('data-hc-burning','');
+        a.tabIndex = -1;
+        a.setAttribute('aria-label', 'View ' + name);
+      }
+    }
+    const tag = label(find('CardTag', body)).split(' · ');
+    const price = label(find('CardPrice', body)).match(/\$([\d,]+)/);
+    return {el:body.parentElement, index, name, price:price ? Number(price[1].replace(/,/g,'')) : null,
+      brand:tag.at(-1).toLowerCase().replace(/(^| )\S/g, s => s.toUpperCase()), type:tag[0].toLowerCase(),
+      burning:!!body.parentElement.querySelector('[data-hc-burning]')};
+  });
+  if (!cards.length) return;
+  const meta = find('CMeta');
+  if (meta) meta.textContent = label(meta).replace(/^\d+/, String(cards.length));
+  const parent = !!find('lc-gas',bar);
+  const gas = !!find('fc-Natural Gas',bar) && cards.every(c => c.type === 'gas insert');
+  const noun = cards[0].type.startsWith('vent') ? 'set' : 'model';
+  const toolbar = document.createElement('div');
+  toolbar.className = 'hc-filters';
+  const count = document.createElement('div');
+  count.setAttribute('role','status');
+  count.className = 'hc-count';
+  const groups = [];
+  if (parent) {
+    for (const [key,path] of [['lc-gas','gas-fireplace-insert'],['lc-wood','wood-burning-fireplace-insert']]) {
+      const a = document.createElement('a');
+      a.textContent = label(find(key,bar));
+      a.href = new URL('fireplace-insert/'+path+'/', root).href;
+      toolbar.append(a);
+    }
+  }
+  function choice(text, test) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', () => {
+      const next = b.getAttribute('aria-pressed') !== 'true';
+      if (!test) {
+        groups.forEach(g => g.b.setAttribute('aria-pressed','false'));
+        brand.value = '';
+      } else {
+        if (text !== 'Burning now') groups.filter(g=>g.text!=='Burning now').forEach(g=>g.b.setAttribute('aria-pressed','false'));
+        b.setAttribute('aria-pressed',String(next));
+      }
+      render();
+    });
+    toolbar.append(b);
+    if (test) groups.push({b,text,test});
+    return b;
+  }
+  const all = choice('All');
+  if (gas) {
+    // Both configurations are offered for these families. Do not infer future model support.
+    const compatible = c => /^(Enviro (EX35|Q1|E30)|Kozy Heat Chaska 34)\b/i.test(c.name);
+    choice('Natural gas', compatible);
+    choice('Liquid propane', compatible);
+  } else if (new Set(cards.map(c=>c.type)).size > 1 && !parent) {
+    choice('Vented', c=>c.type==='vented');
+    choice('Ventless', c=>c.type==='ventless');
+  }
+  if (cards.some(c=>c.burning)) choice('Burning now', c=>c.burning);
+  function dropdown(name, choices) {
+    const select = document.createElement('select');
+    select.setAttribute('aria-label',name);
+    for (const [value,text] of choices) select.add(new Option(text,value));
+    select.addEventListener('change',render);
+    toolbar.append(select);
+    return select;
+  }
+  const brands = [...new Set(cards.map(c=>c.brand))].sort();
+  const brand = dropdown('Filter by brand', [['','All brands'], ...brands.map(b=>[b,b])]);
+  if (brands.length <= 1) brand.hidden = true;
+  const sort = dropdown('Sort by', [['','Featured'],['name','Model A–Z'],['asc','Price ↑'],['desc','Price ↓']]);
+  bar.replaceChildren(toolbar,count);
+  bar.classList.add('hc-catalog-bar');
+  grid.classList.add('hc-catalog-grid');
+  function render() {
+    const active = groups.filter(g=>g.b.getAttribute('aria-pressed')==='true');
+    all.setAttribute('aria-pressed',String(!active.length && !brand.value));
+    const shown = cards.filter(c=>(!brand.value || brand.value === c.brand) && active.every(g=>g.test(c)));
+    shown.sort((a,b)=>{
+      if (sort.value==='name') return a.name.localeCompare(b.name);
+      if (!sort.value) return a.index-b.index;
+      if (a.price===null || b.price===null) return Number(a.price===null)-Number(b.price===null);
+      return (a.price-b.price)*(sort.value==='asc'?1:-1);
+    });
+    grid.replaceChildren(...shown.map(c=>c.el));
+    count.textContent = [shown.length+' '+noun+(shown.length===1?'':'s'), brand.value,
+      ...active.map(g=>g.text), !shown.length?'Choose All to clear filters':''].filter(Boolean).join(' · ');
+  }
+  render();
+})();

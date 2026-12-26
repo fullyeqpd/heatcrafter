@@ -29,7 +29,16 @@ def remove_held_cards(html):
         if not hold_models.search(html[n['open_end']:n['close_start']]): continue
         card=n['parent']['parent']
         if card and 'end' in card: edits[card['start']]=(card['start'],card['end'],'')
-    return replace_ranges(html,edits.values())
+    html = replace_ranges(html,edits.values())
+    # The preview includes held models. Count the actual release cards even before JS loads.
+    if edits and 'data-pencil-name="FilterChips"' in html:
+        count = html.count('data-pencil-name="CardName"')
+        html = re.sub(r'(data-pencil-name="(?:CMeta|SortLabel)"[^>]*>\s*)\d+(?= models)', lambda m:m[1]+str(count), html)
+    if edits and 'Two sealed direct vent models' in html:
+        html = html.replace('2 models · no existing fireplace needed', 'No existing fireplace needed')
+        html = html.replace('Two sealed direct vent models — see them lit in our Buffalo Grove display room.', 'Ask our team about direct vent models for your home.')
+        html = html.replace('2 models · by appointment', 'By appointment')
+    return html
 class Folder:
     def __init__(self, path):
         self.path=path

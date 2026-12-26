@@ -9,7 +9,13 @@
     <section class="visit-form-card" aria-labelledby="request-visit"><p class="visit-eyebrow">LET’S PLAN YOUR VISIT</p><h2 id="request-visit">Request a showroom visit</h2><p class="visit-form-intro">Monday–Saturday, 9 a.m.–4 p.m. Central. Choose a one-hour window at least three days ahead. We’ll follow up to confirm a time.</p>
       <form method="post" id="showroom-visit-form" enctype="multipart/form-data" data-endpoint="https://chimneymonkey.com/wp-json/contact-form-7/v1/contact-forms/27280/feedback">
         <input type="hidden" name="_wpcf7" value="27280"><input type="hidden" name="_wpcf7_version" value="6.1"><input type="hidden" name="_wpcf7_locale" value="en_US"><input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f27280-p27281-o1"><input type="hidden" name="_wpcf7_container_post" value="27281"><input type="hidden" name="_wpcf7_posted_data_hash" value="">
-        <fieldset><legend><span>01</span> Your contact details</legend><div class="visit-fields">
+        <fieldset><legend><span>01</span> Plan your visit</legend><div class="visit-fields">
+          <label>Preferred date <span class="visit-required">(required)</span><input name="visit-date" type="date" required aria-describedby="visit-date-help"></label>
+          <label>One-hour window <span class="visit-required">(required)</span><select name="visit-time" required><option value="">Choose a time</option><option>9:00–10:00 a.m.</option><option>10:00–11:00 a.m.</option><option>11:00 a.m.–12:00 p.m.</option><option>12:00–1:00 p.m.</option><option>1:00–2:00 p.m.</option><option>2:00–3:00 p.m.</option><option>3:00–4:00 p.m.</option></select></label>
+          <label>Model (optional)<select name="visit-model"><option value="">No model selected</option><!-- visit-model-options --></select></label>
+          <label>What would you like to explore? (optional)<select name="visit-interest"><option value="">Choose one</option><option>Gas log sets</option><option>Wood-burning inserts</option><option>Gas inserts</option><option>Electric fireplaces</option><option>Water vapor fireplaces</option><option>Wood stoves</option><option>Outdoor fireplaces</option><option>Mantels</option><option>Other</option><option>I would like help deciding</option></select></label>
+        </div><p id="visit-date-help" class="visit-hint">All times are Central. Sundays are unavailable. Please give us at least three days’ notice.</p></fieldset>
+        <fieldset><legend><span>02</span> Your contact details</legend><p class="visit-hint">Enter the address of the home where you’re planning the project. It’s required for a visit request.</p><div class="visit-fields">
           <label>Full name <span class="visit-required">(required)</span><input name="your-name" autocomplete="name" required maxlength="200"></label>
           <label>Email <span class="visit-required">(required)</span><input name="your-email" type="email" autocomplete="email" required maxlength="254"></label>
           <label>Phone <span class="visit-required">(required)</span><input name="your-phone" type="tel" autocomplete="tel" required maxlength="40"></label>
@@ -17,16 +23,16 @@
           <label>City <span class="visit-required">(required)</span><input name="your-city" autocomplete="address-level2" required maxlength="100"></label>
           <div class="visit-state-zip"><label>State <span class="visit-required">(required)</span><input name="your-state" autocomplete="address-level1" required maxlength="50" value="IL"></label><label>ZIP code <span class="visit-required">(required)</span><input name="your-zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" title="Enter a five-digit ZIP code, optionally followed by a four-digit extension." required maxlength="10"></label></div>
         </div></fieldset>
-        <fieldset><legend><span>02</span> Your fireplace</legend><p class="visit-hint">These details are optional. A photo can help us prepare if you’re unsure what you have.</p><div class="visit-fields">
-          <label>What do you have now?<select name="fireplace-type"><option value="">Choose one</option><option>Wood-burning fireplace</option><option>Gas fireplace or gas log set</option><option>Wood-burning insert</option><option>Gas insert</option><option>Electric fireplace</option><option>Not sure</option><option>Other</option></select></label>
-          <label>What would you like to explore?<select name="visit-interest"><option value="">Choose one</option><option>Gas log sets</option><option>Wood-burning inserts</option><option>Both</option><option>I would like help deciding</option></select></label>
+        <details class="visit-extras"><summary>Fireplace details, photo and notes (optional)</summary><p class="visit-hint">These details are optional. A photo can help us prepare if you’re unsure what you have.</p><div class="visit-fields">
+          <label class="visit-full">What do you have now?<select name="fireplace-type"><option value="">Choose one</option><option>Wood-burning fireplace</option><option>Gas fireplace or gas log set</option><option>Wood-burning insert</option><option>Gas insert</option><option>Electric fireplace</option><option>Not sure</option><option>Other</option></select></label>
+
           <label class="visit-full visit-photo-field">Photo of your fireplace<input name="fireplace-photo" type="file" accept=".jpg,.jpeg,.png,.webp,.heic,.heif" aria-describedby="visit-photo-help"><span id="visit-photo-help" class="visit-hint">One photo of the whole fireplace opening. JPG, PNG, WebP or HEIC, up to 10 MB.</span></label>
-          <label class="visit-full">Anything else we should know?<textarea name="your-message" rows="4" maxlength="1700" placeholder="Tell us about your project, or name a model you’d like to see."></textarea></label>
-        </div></fieldset>
-        <fieldset><legend><span>03</span> Your preferred time</legend><div class="visit-fields">
-          <label>Preferred date <span class="visit-required">(required)</span><input name="visit-date" type="date" required aria-describedby="visit-date-help"></label>
-          <label>One-hour window <span class="visit-required">(required)</span><select name="visit-time" required><option value="">Choose a time</option><option>9:00–10:00 a.m.</option><option>10:00–11:00 a.m.</option><option>11:00 a.m.–12:00 p.m.</option><option>12:00–1:00 p.m.</option><option>1:00–2:00 p.m.</option><option>2:00–3:00 p.m.</option><option>3:00–4:00 p.m.</option></select></label>
-        </div><p id="visit-date-help" class="visit-hint">All times are Central. Sundays are unavailable. Please give us at least three days’ notice.</p></fieldset>
+          <div class="visit-full visit-preview" id="visit-preview" hidden>
+            <img alt="Your fireplace photo" hidden><span></span>
+            <button type="button" id="change-photo">Change</button><button type="button" id="remove-photo">Remove</button>
+          </div>
+          <label class="visit-full">Anything else we should know?<textarea name="your-message" rows="4" maxlength="1500" placeholder="Tell us about your project, or name a model you’d like to see."></textarea></label>
+        </div></details>
         <label class="visit-consent"><input name="visit-acknowledgment" type="checkbox" value="1" required><span>I understand this is a request. My visit is confirmed only after the team contacts me to approve the date and time.</span></label>
         <p class="visit-privacy">HeatCrafter requests are handled by our Chimney Monkey team. Your details and photo help us prepare and respond. <a href="https://chimneymonkey.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a>.</p>
         <button class="visit-submit" type="submit" disabled>Request my showroom visit <span aria-hidden="true">→</span></button>
