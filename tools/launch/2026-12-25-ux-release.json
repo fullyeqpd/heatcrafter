@@ -1,0 +1,37 @@
+{
+  "worker": "heatcrafter-web",
+  "production_version": "c501fa84-179e-4456-ac6e-dca7b739b66c",
+  "previous_version": "38af65bc-34b9-4b3a-9d2d-4f69962d5e81",
+  "pre_ux_rollback": "f363fdba-8097-4576-be6d-854e76b00d03",
+  "source_revision": "1e5b3aa1304a734b3570c14c47dfa59e3392bb02",
+  "pull_requests": [
+    18,
+    19
+  ],
+  "hosts": [
+    "heatcrafter.com",
+    "www.heatcrafter.com"
+  ],
+  "source_pages_checked": 90,
+  "live_pages_per_host": 85,
+  "redirect_rules_per_host": 130,
+  "sitemap_aliases_per_host": 12,
+  "xml_exact": true,
+  "notfound_404": true,
+  "noindex_retained": true,
+  "held_models": 5,
+  "exact_assets_per_host": [
+    "responsive.css",
+    "responsive.js",
+    "showroom-visit.css",
+    "showroom-visit.js"
+  ],
+  "live_checks": {
+    "390px": "All five grids fit. All eight gas log photo links have 210px height. Ventless shows three sets. Weathered Oak photo opens the correct detail page. Burning now shows two gas inserts. EX35 image opens EX35 and the product CTA selects EX35 and Gas inserts.",
+    "320px": "Visit form has no horizontal overflow.",
+    "1280px": "Map cards measure 690 by 610 and 383 by 610."
+  },
+  "model_options": 17,
+  "form_tests": "Offline only. Server responses simulated. No email sent.",
+  "spec_source": "https://enviro.com/products/catalogue/product/?prod=EX35"
+}
