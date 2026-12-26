@@ -334,7 +334,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="link"]:focus-v
 .hc-page .hc-range strong {white-space:nowrap;font-weight:700}
 .hc-page .hc-range .hc-second {display:block;color:inherit;font:inherit;font-weight:600;margin:0}
 .hc-page .hc-catalog-grid [data-pencil-name="CardName"].hc-action {display:flex;align-items:center;min-height:44px;margin-block:-8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aa8363}
-.hc-page .hc-catalog-grid .hc-card-photo.hc-action {display:block;width:100%}
+.hc-page .hc-catalog-grid .hc-card-photo.hc-action {display:block;width:100%;height:210px!important;flex:none!important}
 .hc-page .hc-catalog-grid .hc-card-photo.hc-action:focus-visible {outline-offset:-5px!important}
 .hc-page .hc-catalog-grid [data-pencil-name="CardSpec"] {font-size:14px!important;line-height:1.5!important}
 .hc-page .hc-catalog-grid [data-pencil-name="CardTag"] {font-size:12px!important}
